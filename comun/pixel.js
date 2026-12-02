@@ -11,7 +11,7 @@ window.MC_PIXEL_ID = '';
   fbq('init', ID);
   fbq('track', 'PageView');
 
-  // Las páginas nuevas avisan sus propios eventos (con producto y precio). En la portada se avisa desde acá:
+  // Las páginas nuevas avisan sus propios eventos (con producto y precio). En el catálogo completo (/catalogo/) se avisa desde acá:
   // cada botón de WhatsApp = Contact, cada botón de Mercado Pago = InitiateCheckout, con la categoría según la sección.
   if (window.MC) return;
   const CATEGORIA = {blackfriday:'herramientas', cyber:'herramientas', tolsen:'herramientas', videos:'herramientas',
@@ -20,6 +20,6 @@ window.MC_PIXEL_ID = '';
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href*="wa.me"], a[href*="mpago.la"], a[href*="mercadopago"]'); if (!a) return;
     const sec = a.closest('section[id], header[id]'), cat = (sec && CATEGORIA[sec.id]) || (a.closest('#zoom') ? 'herramientas' : 'general');
-    try { fbq('track', /wa\.me/.test(a.href) ? 'Contact' : 'InitiateCheckout', {content_category: cat, origen: 'portada' + (sec ? '-' + sec.id : '')}); } catch (x) {}
+    try { fbq('track', /wa\.me/.test(a.href) ? 'Contact' : 'InitiateCheckout', {content_category: cat, origen: 'catalogo' + (sec ? '-' + sec.id : '')}); } catch (x) {}
   });
 })();

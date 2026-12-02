@@ -36,11 +36,21 @@ window.MC = (() => {
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-car]'); if (b && carruseles[b.dataset.car]) carruseles[b.dataset.car].paso(+b.dataset.dir); });
 
-  // Aparición suave al bajar: todo queda visible aunque no corra.
+  // Aparición suave al bajar (todo queda visible aunque no corra) y detalles de movimiento.
   function revelar() {
+    const top = document.querySelector('.top');
+    if (top) { const f = () => top.classList.toggle('baja', scrollY > 24); f(); addEventListener('scroll', f, {passive:true}); }
     if (reducir || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.remove('pre'); io.unobserve(en.target); } }), {rootMargin:'0px 0px -8% 0px'});
-    document.querySelectorAll('.rv').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pre'); io.observe(el); } });
+    // Los elementos de una grilla entran uno detrás del otro.
+    document.querySelectorAll('.rubros,.tipos,.sellos,.benef,.pasos,.ayuda,.mas-of,.pct,.datos').forEach(g => [...g.children].forEach((c, i) => { c.style.setProperty('--i', i); }));
+    // Los porcentajes de la promo cuentan desde cero.
+    const contar = el => { const m = el.textContent.match(/^(\d+)(.*)$/); if (!m || el.dataset.ok) return; el.dataset.ok = 1; const fin = +m[1], t0 = performance.now(); const paso = t => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))) + m[2]; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); };
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.remove('pre'); en.target.classList.add('visto'); en.target.querySelectorAll('.pct b').forEach(contar); if (en.target.matches('.pct')) en.target.querySelectorAll('b').forEach(contar); io.unobserve(en.target); } }), {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) el.classList.add('pre'); io.observe(el); });
+    document.querySelectorAll('.pct:not(.rv)').forEach(el => io.observe(el));
+    // Luz que acompaña al mouse en la portada de cada página (solo en computadora).
+    const hero = document.querySelector('.hero');
+    if (hero && matchMedia('(hover:hover) and (pointer:fine)').matches) hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }, {passive:true});
   }
 
   // Menú del celular

@@ -1,4 +1,4 @@
-/* Portada nueva (/inicio/): banner que desliza, carruseles sin precio y aviso de «abierto ahora».
+/* Portada del sitio (/index.html): banner que desliza, carruseles sin precio y aviso de «abierto ahora».
    No muestra precios: cada tarjeta lleva a la página donde está el precio. */
 (() => {
   const {esc, reducir} = MC, $ = id => document.getElementById(id);
@@ -44,6 +44,8 @@
     const puntos = $('bn-puntos');
     puntos.innerHTML = originales.map((s, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-label="${esc(s.getAttribute('aria-label') || 'Banner ' + (i + 1))}" data-i="${i}"></button>`).join('');
     const marcar = () => [...puntos.children].forEach((b, i) => b.setAttribute('aria-selected', i === actual));
+    // La sección que entra en pantalla lleva la clase «on»: con ella aparecen animados el texto y la imagen.
+    if (!reducir && 'IntersectionObserver' in window) { pista.classList.add('anim'); const ioS = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('on', en.isIntersecting)), {root: pista, threshold: .5}); [...pista.children].forEach(x => ioS.observe(x)); }
     const asentar = () => { let i = Math.round(pista.scrollLeft / ancho()) - 1; if (i < 0) { i = n - 1; ir(i); } else if (i >= n) { i = 0; ir(i); } actual = i; marcar(); };
     pista.scrollLeft = ancho();
     pista.addEventListener('scroll', () => { clearTimeout(quieto); quieto = setTimeout(asentar, 120); }, {passive:true});
@@ -56,6 +58,10 @@
     if (!reducir) timer = setInterval(() => { if (visible && !document.hidden && Date.now() > pausa) pista.scrollTo({left: pista.scrollLeft + ancho(), behavior: 'smooth'}); }, 5500);
     addEventListener('resize', () => ir(actual));
   }
+
+  // ----- Marcas en movimiento -----
+  const marcas = ['Renner', 'Glidden', 'PPG', 'INGCO', 'Lüsqtoff', 'Wadfow'];
+  if ($('marq')) $('marq').innerHTML = [0, 1, 2, 3].map(() => marcas.map((m, i) => `<span${i % 2 ? ' class="lleno"' : ''}>${m}</span>`).join('')).join('');
 
   // ----- Abierto ahora (mismo horario que la portada anterior) -----
   try {

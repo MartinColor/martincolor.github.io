@@ -279,3 +279,64 @@ footer a{color:var(--tinta)}
 
 /* Reserva de lugar para lo que se completa al cargar (evita saltos) */
 .cinta-in{min-height:16px}
+
+/* ====================== Acabado premium y movimiento ======================
+   Dorado en degradé, brillos suaves, entradas escalonadas y detalles que se mueven.
+   Todo se apaga solo si la persona tiene activado «reducir movimiento». */
+:root{--fondo:#0a0a0b; --sup:#151517; --sup2:#1e1e21; --linea:#2c2c31; --oro:#e8c56c; --oro2:#b68a2c;
+  --oro-g:linear-gradient(100deg,#f8e7a8 0%,#e8c56c 30%,#b68a2c 62%,#f3dc92 100%)}
+body{animation:aparece .7s ease both}
+@keyframes aparece{from{opacity:0}}
+/* Textura muy fina sobre el fondo */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer,.top,.cinta,.lema{position:relative;z-index:1}
+.top{z-index:50;transition:background .3s ease,box-shadow .3s ease}
+.top .wrap{transition:height .3s ease}
+.top.baja{background:rgba(8,8,9,.94);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.top.baja .wrap{height:56px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--oro2) 30%,var(--oro) 50%,var(--oro2) 70%,transparent);opacity:.55}
+/* Dorado que brilla en las palabras destacadas */
+.hero h1 b,.bn-t b,.precio-g b,.ficha-p b{background:var(--oro-g);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;animation:brillo 7s linear infinite}
+@keyframes brillo{to{background-position:220% center}}
+.eyebrow{color:var(--oro)}
+.claro .eyebrow{color:#b3401f}
+.hero::before{background:
+  radial-gradient(38% 46% at var(--mx,82%) var(--my,22%),rgba(232,197,108,.16),transparent 70%),
+  radial-gradient(60% 70% at 88% 18%,rgba(252,40,3,.30),transparent 62%),
+  radial-gradient(40% 46% at 0% 70%,rgba(232,197,108,.08),transparent 62%),
+  linear-gradient(180deg,#131314,#0a0a0b)}
+/* Botones con un reflejo que pasa */
+.btn,.card-wa,.top-wa{position:relative;overflow:hidden}
+.btn::after,.card-wa::after,.top-wa::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-18deg);pointer-events:none}
+.btn:hover::after,.card-wa:hover::after,.top-wa:hover::after{animation:reflejo .8s ease}
+.btn-wa::after{animation:reflejo 4.5s ease-in-out 1.2s infinite}
+@keyframes reflejo{0%{left:-60%}22%,100%{left:130%}}
+.btn-sec{border-color:rgba(232,197,108,.35)}
+.btn-sec:hover{border-color:var(--oro);color:var(--oro)}
+/* Tarjetas con borde dorado al pasar y sombra profunda */
+.card,.rubro,.tipo,.mas-of a,.sellos li,.benef li,.pct div{background-image:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+.card:hover,.rubro:hover,.tipo:hover,.mas-of a:hover{border-color:rgba(232,197,108,.7);box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 0 1px rgba(232,197,108,.25),0 0 40px rgba(232,197,108,.10)}
+.tipo svg,.sellos svg,.benef svg{background:linear-gradient(145deg,rgba(232,197,108,.22),rgba(232,197,108,.06));color:var(--oro);box-shadow:0 0 0 1px rgba(232,197,108,.22) inset}
+.card-p b{color:var(--oro)}
+.card-img{box-shadow:0 0 0 1px rgba(232,197,108,.22)}
+.card-img img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-img:not(.foto) img{transform:scale(1.045)}
+.sec-h h2::after,.car-head h2::after{content:"";display:block;width:54px;height:2px;margin-top:14px;background:var(--oro-g);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1) .15s}
+.rv.pre h2::after{transform:scaleX(0)}
+.ficha-otras h2::after{display:none}
+/* Entradas escalonadas */
+.rv{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s ease}
+.rv.pre{transform:translateY(26px);opacity:0}
+.rubros>*,.tipos>*,.sellos>*,.benef>*,.pasos>*,.ayuda>*,.mas-of>*,.pct>*,.datos>*{transition:transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 90ms),opacity .7s ease calc(var(--i,0) * 90ms),border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.rv.pre.rubros>*,.rv.pre.tipos>*,.rv.pre.benef>*,.rv.pre.pasos>*,.rv.pre.ayuda>*,.rv.pre.mas-of>*,.rv.pre.pct>*,.rv.pre.datos>*,.rv.pre .sellos>*{transform:translateY(22px);opacity:0}
+/* Imágenes que flotan */
+.abanico img:nth-child(3),.memb-v{animation:flotar 6s ease-in-out infinite}
+@keyframes flotar{50%{translate:0 -10px}}
+.wa-fab{animation:latido 3.2s ease-in-out infinite}
+@keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.45),0 10px 26px rgba(0,0,0,.45)}60%{box-shadow:0 0 0 16px rgba(37,211,102,0),0 10px 26px rgba(0,0,0,.45)}}
+.pct b{background:linear-gradient(180deg,#ff5a3c,#e82502);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;font-variant-numeric:tabular-nums}
+.cinta{background:linear-gradient(90deg,#b81d00,var(--rojo-f) 30%,#ff4a2a 50%,var(--rojo-f) 70%,#b81d00)}
+footer{border-top:0}
+footer::before{content:"";display:block;height:1px;margin-bottom:34px;background:linear-gradient(90deg,transparent,var(--oro2) 30%,var(--oro) 50%,var(--oro2) 70%,transparent);opacity:.5}
+footer{padding-top:0}
+@media (prefers-reduced-motion:reduce){body,.hero h1 b,.bn-t b,.precio-g b,.ficha-p b,.btn-wa::after,.abanico img:nth-child(3),.memb-v,.wa-fab{animation:none}.rubros>*,.tipos>*,.sellos>*,.benef>*,.pasos>*,.ayuda>*,.mas-of>*,.pct>*,.datos>*{transition:none;transform:none!important;opacity:1!important}.sec-h h2::after,.car-head h2::after{transition:none;transform:none}}

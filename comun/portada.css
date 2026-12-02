@@ -1,4 +1,4 @@
-/* Estilos propios de la portada nueva (/inicio/). Lo demás sale de /comun/paginas.css. */
+/* Estilos propios de la portada nueva (/index.html). Lo demás sale de /comun/paginas.css. */
 /* Banner que desliza */
 .banner{padding:0 0 18px}
 .bn-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -72,3 +72,36 @@ a.card-img{text-decoration:none}
 .ig b{color:#fff}
 .btn-osc{background:#f0e7d8;color:#232323}
 #ahora.on i{background:#25d366;box-shadow:0 0 0 4px rgba(37,211,102,.25)}
+
+/* ----- Movimiento del banner ----- */
+.bn-pista.anim .bn-s .bn-g>div:first-child>*{opacity:0}
+.bn-s.on .bn-g>div:first-child>*{animation:sube .8s cubic-bezier(.2,.7,.2,1) both}
+.bn-s.on .bn-g>div:first-child>*:nth-child(2){animation-delay:.1s}
+.bn-s.on .bn-g>div:first-child>*:nth-child(3){animation-delay:.2s}
+.bn-s.on .bn-g>div:first-child>*:nth-child(4){animation-delay:.3s}
+.bn-pista.anim .bn-s .bn-v{opacity:0}
+.bn-s.on .bn-v{animation:entra 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
+@keyframes sube{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateX(40px) scale(.94)}to{opacity:1;transform:none}}
+.bn-s.on .bn-v.latas img:nth-child(3),.bn-s.on .bn-v.balde img,.bn-s.on .bn-v.herr .card-img:nth-child(3){animation:flotar 6s ease-in-out 1.2s infinite}
+.bn-v.auto img{transition:transform 7s ease-out}
+.bn-s.on .bn-v.auto img{transform:scale(1.08)}
+.bn-v.auto{overflow:hidden;border-radius:22px}
+.bn-sello{background:var(--oro-g);color:#1a1205;box-shadow:0 0 0 6px rgba(232,197,108,.2),0 16px 36px rgba(0,0,0,.5)}
+/* El punto activo se va llenando mientras dura el banner */
+.bn-puntos button[aria-selected="true"]::before{background:linear-gradient(90deg,var(--oro) 50%,var(--linea) 50%);background-size:200% 100%;background-position:100% 0;animation:avance 5.5s linear forwards}
+@keyframes avance{to{background-position:0 0}}
+/* Marcas en movimiento */
+.lema{padding:20px 0 0}
+.lema p{text-align:center;width:100%;background:var(--oro-g);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lema .wrap{justify-content:center}
+.marq{overflow:hidden;padding:16px 0 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq-in{display:flex;width:max-content;animation:correr 46s linear infinite}
+.marq span{font:400 clamp(26px,4.6vw,46px)/1 var(--f-titulo);letter-spacing:.06em;text-transform:uppercase;padding-right:.9em;color:transparent;-webkit-text-stroke:1px rgba(232,197,108,.55);white-space:nowrap}
+.marq span.lleno{color:#f4ede1;-webkit-text-stroke:0}
+.marq span::after{content:"✦";font-size:.45em;vertical-align:middle;margin-left:.9em;color:var(--oro);-webkit-text-stroke:0}
+.rubro .tag{background:var(--oro-g);color:#1a1205}
+.rubro-f{transition:filter .3s ease}
+.rubro-f .card-img img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.rubro:hover .rubro-f .card-img img{transform:translateY(-50.5%) scale(1.06)}
+@media (prefers-reduced-motion:reduce){.bn-pista .bn-s .bn-g>div:first-child>*,.bn-pista .bn-s .bn-v{opacity:1!important;animation:none!important}.marq-in,.bn-puntos button::before{animation:none!important}.bn-v.auto img{transition:none;transform:none!important}}
