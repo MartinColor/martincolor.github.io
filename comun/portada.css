@@ -125,3 +125,16 @@ a.card-img{text-decoration:none}
 /* Facilidad de uso: en el celular también se ven las flechas del banner */
 .bn-ctrl .car-flechas{display:flex}
 .bn-ctrl .car-flechas button{width:48px;height:48px}
+
+/* En el celular: primero el texto, después la imagen y abajo los botones (pedido de INDI).
+   Los botones quedan a la misma altura en todos los banners. */
+@media (max-width:860px){
+  .bn-s{display:flex;flex-direction:column}
+  .bn-s>.bn-g{flex:1;grid-template-rows:auto auto auto 1fr auto;align-content:stretch}
+  .bn-g>div:first-child{display:contents}
+  .bn-g .eyebrow{justify-self:start}
+  .bn-g .lead{margin-top:10px}
+  .bn-v{order:2;align-self:center;margin:14px 0 4px}
+  .bn-g .hero-btns{order:3;margin-top:10px}
+  .bn-g h1,.bn-g .bn-t{margin-top:12px}
+}
