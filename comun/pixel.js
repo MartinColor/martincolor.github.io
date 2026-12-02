@@ -1,7 +1,6 @@
 /* Pixel de Meta de Martín Color.
-   PARA ACTIVARLO: pegar el ID del Pixel entre las comillas de la línea de abajo (ej. '1234567890123456').
-   Con las comillas vacías no carga nada ni mide nada. Sirve para toda la web: portada, /herramientas/, /renner/ e impermeabilizantes. */
-window.MC_PIXEL_ID = '';
+   Para cambiar de Pixel: cambiar el número entre comillas de la línea de abajo. Con las comillas vacías no carga nada ni mide nada. Sirve para toda la web: portada, /herramientas/, /renner/ e impermeabilizantes. */
+window.MC_PIXEL_ID = '29379456588383920'; // conjunto de datos «martincolor.github.io» (Meta, cuenta Pinturería Martin Color)
 
 (() => {
   const ID = String(window.MC_PIXEL_ID || '').trim();
