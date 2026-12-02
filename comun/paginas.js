@@ -54,7 +54,20 @@ window.MC = (() => {
   }
 
   // Menú del celular
+  // Barra fija de abajo en el celular: las secciones principales y WhatsApp, siempre al alcance del pulgar.
+  function barra() {
+    if (document.querySelector('.barra')) return;
+    const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    const ruta = location.pathname.replace(/index\.html$/, '');
+    const items = [['/', 'Inicio', 'M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10'], ['/renner/', 'Pinturas', 'M4 4h13v5H4zM17 6h3v6h-8v3M12 15v6'], ['/renner/impermeabilizantes/', 'Techos', 'M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z'], ['/herramientas/', 'Herramientas', 'M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3l9-9a4 4 0 00-2-2z']];
+    const fab = document.querySelector('.wa-fab'), wa = fab ? fab.getAttribute('href') : WA + encodeURIComponent('Hola Martín Color, vengo de la página web');
+    const nav = document.createElement('nav'); nav.className = 'barra'; nav.setAttribute('aria-label', 'Secciones principales');
+    nav.innerHTML = items.map(([h, t, d]) => `<a href="${h}"${ruta === h ? ' aria-current="page"' : ''}>${ic(d)}<span>${t}</span></a>`).join('') + `<a class="wa" data-wa="general" data-cat="general" href="${esc(wa)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>`;
+    document.body.appendChild(nav); document.body.classList.add('con-barra');
+  }
+
   function menu() {
+    barra();
     const nav = document.getElementById('nav'), mb = document.getElementById('menu-btn'); if (!nav || !mb) return;
     const poner = abierto => { nav.classList.toggle('open', abierto); mb.setAttribute('aria-expanded', abierto); mb.setAttribute('aria-label', abierto ? 'Cerrar el menú' : 'Abrir el menú'); };
     mb.addEventListener('click', () => poner(!nav.classList.contains('open')));

@@ -397,3 +397,44 @@ h1,h2,h3{font-family:var(--f-tit2);font-weight:700;letter-spacing:-.012em}
 .cinta{background:var(--rojo-f)}
 .cinta span{font-weight:700;letter-spacing:.16em;font-size:12px}
 footer b{font-family:var(--f-titulo)}
+
+/* ====================== Facilidad de uso ====================== */
+/* Barra fija de abajo en el celular */
+.barra{display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(15,15,15,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom,0px)}
+.barra a{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;min-height:62px;padding:8px 2px;font:600 11.5px/1.1 var(--f-texto);color:var(--suave);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.barra svg{width:24px;height:24px}
+.barra a[aria-current]{color:var(--crema)}
+.barra a[aria-current]::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--rojo)}
+.barra a.wa{color:#3fe07f;font-weight:700}
+.barra a:active{background:rgba(240,231,216,.06)}
+@media (max-width:860px){
+  .barra{display:grid}
+  body.con-barra{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  body.con-barra .wa-fab{display:none}
+  body.con-barra footer{padding-bottom:30px}
+}
+/* Textos un poco más grandes y botones cómodos para el dedo */
+.card-n{font-size:15px;min-height:calc(15px * 1.35 * 3)}
+.card-b{font-size:10.5px}
+.card-e{font-size:13px}
+.sellos li{font-size:14px}
+.sellos b{font-size:15px}
+.chip{padding:13px 18px;font-size:15px}
+.card-wa,.card-ver,.card-mp{min-height:48px}
+.nota{font-size:14px}
+@media (max-width:640px){.card-n{font-size:14px;min-height:calc(14px * 1.35 * 3)}}
+/* Los filtros se deslizan: un degradé a la derecha avisa que hay más */
+.chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);padding-right:44px}
+@media (min-width:861px){.chips{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:18px}}
+/* Fila de resultados: cuántos hay, quitar filtros y ordenar */
+.fila-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
+.fila-f .cuenta{margin:0;margin-right:auto}
+.limpiar{background:none;border:1px solid var(--linea);color:var(--tinta);border-radius:999px;padding:11px 16px;font:600 14px/1 var(--f-texto);cursor:pointer;min-height:44px}
+.limpiar:hover{border-color:var(--rojo);color:#ff6a4d}
+.orden{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--suave)}
+.orden select{appearance:none;-webkit-appearance:none;background:var(--sup) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f0e7d8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--linea);color:var(--tinta);border-radius:999px;padding:12px 38px 12px 16px;font:600 14px/1 var(--f-texto);min-height:44px;cursor:pointer}
+/* Botón de cerrar la ficha: dice «Cerrar» */
+.ficha-x{width:auto;padding:0 16px 0 14px;gap:8px;display:inline-flex;align-items:center;border-radius:999px;font:700 15px/1 var(--f-texto);height:46px;float:right}
+.ficha-x span{font-size:14px}
+.ficha-g{clear:both;margin-top:10px}
+@media (max-width:700px){.ficha-g{margin-top:8px}}

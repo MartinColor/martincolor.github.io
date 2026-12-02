@@ -107,7 +107,7 @@
     </div>
     <div class="buscar-w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14M20 20l-4-4"/></svg><input class="buscar" id="buscar" type="search" placeholder="Buscar: látex, esmalte, barniz…" aria-label="Buscar un producto" autocomplete="off" enterkeyhint="search"></div>
     <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo de producto"></div>
-    <p class="cuenta" id="cuenta" aria-live="polite"></p>
+    <div class="fila-f"><p class="cuenta" id="cuenta" aria-live="polite"></p><button type="button" class="limpiar" id="limpiar" hidden>Quitar filtros ✕</button></div>
     <div class="grid" id="grid"></div>
     <div class="vacio" id="vacio" hidden>No encontramos ese producto en la lista. <a data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20busco%20un%20producto%20que%20no%20veo%20en%20la%20web" target="_blank" rel="noopener">Preguntanos por WhatsApp</a>: en el local hay muchos más.</div>
     <div class="mas"><button type="button" class="btn btn-sec" id="ver-mas">Ver más productos</button></div>
@@ -175,7 +175,7 @@
 
 <dialog id="ficha" aria-label="Detalle del producto">
   <div class="ficha-in">
-    <button type="button" class="ficha-x" id="ficha-x" aria-label="Cerrar">✕</button>
+    <button type="button" class="ficha-x" id="ficha-x" aria-label="Cerrar y volver">✕ <span>Cerrar</span></button>
     <div class="ficha-g">
       <img class="ficha-foto" id="f-img" alt="" width="520" height="520">
       <div class="ficha-t">
@@ -229,11 +229,13 @@
     $('ver-mas').parentElement.hidden = todas.length <= est.n;
     $('ver-mas').textContent = `Ver más productos (${todas.length - ver.length})`;
     $('cuenta').textContent = todas.length ? `Mostrando ${ver.length} de ${todas.length} productos` : '';
+    $('limpiar').hidden = !(est.cat || est.texto);
   }
   const guardarUrl = () => { const u = new URL(location.href); est.cat ? u.searchParams.set('cat', est.cat) : u.searchParams.delete('cat'); history.replaceState(history.state, '', u); };
   $('chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; est.cat = c.dataset.id; est.n = PASO; pintar(); guardarUrl(); });
   $('buscar').addEventListener('input', e => { est.texto = e.target.value; est.n = PASO; pintar(); });
   $('ver-mas').addEventListener('click', () => { est.n += PASO; pintar(); });
+  $('limpiar').addEventListener('click', () => { est.cat = ''; est.texto = ''; $('buscar').value = ''; est.n = PASO; pintar(); guardarUrl(); });
   pintar();
   $('tipos').innerHTML = CATS.map(c => `<button type="button" class="tipo" data-tipo="${c.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[c.n] || IC['Esmaltes']}"/></svg>${esc(c.n)}<small>${P.filter(f => f.c === c.n).length} productos</small></button>`).join('');
   $('tipos').addEventListener('click', e => { const t = e.target.closest('.tipo'); if (!t) return; est.cat = t.dataset.tipo; est.n = PASO; pintar(); guardarUrl(); $('ofertas').scrollIntoView(); });

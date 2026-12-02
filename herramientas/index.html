@@ -117,7 +117,7 @@
     <div class="chips" id="chips-rubro" role="group" aria-label="Filtrar por tipo de herramienta"></div>
     <p class="chips-l">Marca</p>
     <div class="chips" id="chips-marca" role="group" aria-label="Filtrar por marca"></div>
-    <p class="cuenta" id="cuenta" aria-live="polite"></p>
+    <div class="fila-f"><p class="cuenta" id="cuenta" aria-live="polite"></p><button type="button" class="limpiar" id="limpiar" hidden>Quitar filtros ✕</button><label class="orden">Ordenar por <select id="orden"><option value="">Mayor descuento</option><option value="menor">Precio: menor a mayor</option><option value="mayor">Precio: mayor a menor</option></select></label></div>
     <div class="grid" id="grid"></div>
     <div class="vacio" id="vacio" hidden>No encontramos esa herramienta en las ofertas. <a data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20busco%20una%20herramienta%20que%20no%20veo%20en%20la%20web" target="_blank" rel="noopener">Preguntanos por WhatsApp</a>: en el local hay muchas más.</div>
     <div class="mas"><button type="button" class="btn btn-sec" id="ver-mas">Ver más herramientas</button></div>
@@ -184,7 +184,7 @@
 
 <dialog id="ficha" aria-label="Detalle de la herramienta">
   <div class="ficha-in">
-    <button type="button" class="ficha-x" id="ficha-x" aria-label="Cerrar">✕</button>
+    <button type="button" class="ficha-x" id="ficha-x" aria-label="Cerrar y volver al catálogo">✕ <span>Cerrar</span></button>
     <div class="ficha-g">
       <img id="f-img" alt="" width="720" height="900">
       <div class="ficha-t">
@@ -259,8 +259,10 @@
   // ---------- Catálogo con filtros ----------
   const PASO = 12;
   const q = new URLSearchParams(location.search);
-  const est = {rubro: RUBROS.some(r => r.id === q.get('cat')) ? q.get('cat') : '', marca: (MARCAS.find(m => m.id === String(q.get('marca') || '').toUpperCase()) || {}).id || '', texto: '', n: PASO};
-  const filtradas = () => { const t = sinTildes(est.texto.trim()).split(/\s+/).filter(Boolean); return LISTA.filter(f => (!est.rubro || f._r.includes(est.rubro)) && (!est.marca || f.k === est.marca) && t.every(p => f._t.includes(p))); };
+  const est = {rubro: RUBROS.some(r => r.id === q.get('cat')) ? q.get('cat') : '', marca: (MARCAS.find(m => m.id === String(q.get('marca') || '').toUpperCase()) || {}).id || '', texto: '', orden: '', n: PASO};
+  const filtradas = () => { const t = sinTildes(est.texto.trim()).split(/\s+/).filter(Boolean); const r = LISTA.filter(f => (!est.rubro || f._r.includes(est.rubro)) && (!est.marca || f.k === est.marca) && t.every(p => f._t.includes(p)));
+    if (est.orden) r.sort((a, b) => ((valor(a) || 0) - (valor(b) || 0)) * (est.orden === 'menor' ? 1 : -1)); else r.sort((a, b) => b.o - a.o || a._i - b._i);
+    return r; };
   const chip = (grupo, id, n, cant) => `<button type="button" class="chip" data-g="${grupo}" data-id="${id}" aria-pressed="${est[grupo] === id}">${esc(n)} <span>(${cant})</span></button>`;
   function pintar() {
     const todas = filtradas(), ver = todas.slice(0, est.n);
@@ -272,11 +274,14 @@
     $('ver-mas').parentElement.hidden = todas.length <= est.n;
     $('ver-mas').textContent = `Ver más herramientas (${todas.length - ver.length})`;
     $('cuenta').textContent = todas.length ? `Mostrando ${ver.length} de ${todas.length} herramientas` : '';
+    $('limpiar').hidden = !(est.rubro || est.marca || est.texto);
   }
   function guardarUrl() { const u = new URL(location.href); est.rubro ? u.searchParams.set('cat', est.rubro) : u.searchParams.delete('cat'); est.marca ? u.searchParams.set('marca', est.marca.toLowerCase()) : u.searchParams.delete('marca'); history.replaceState(history.state, '', u); }
   document.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; est[c.dataset.g] = c.dataset.id; est.n = PASO; pintar(); guardarUrl(); });
   $('buscar').addEventListener('input', e => { est.texto = e.target.value; est.n = PASO; pintar(); });
   $('ver-mas').addEventListener('click', () => { est.n += PASO; pintar(); });
+  $('orden').addEventListener('change', e => { est.orden = e.target.value; est.n = PASO; pintar(); });
+  $('limpiar').addEventListener('click', () => { est.rubro = ''; est.marca = ''; est.texto = ''; $('buscar').value = ''; est.n = PASO; pintar(); guardarUrl(); });
   pintar();
   // Accesos por tipo: filtran el catálogo y bajan hasta él.
   $('tipos').innerHTML = RUBROS.map(r => `<button type="button" class="tipo" data-tipo="${r.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${r.ic}"/></svg>${esc(r.n)}<small>${LISTA.filter(f => f._r.includes(r.id)).length} ofertas</small></button>`).join('');

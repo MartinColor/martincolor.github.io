@@ -121,3 +121,7 @@ a.card-img{text-decoration:none}
 .card-ver:hover{border-color:var(--crema)}
 .band-promo{background:linear-gradient(180deg,#191919,#141414)}
 .ig{background:#1c1c1e}
+
+/* Facilidad de uso: en el celular también se ven las flechas del banner */
+.bn-ctrl .car-flechas{display:flex}
+.bn-ctrl .car-flechas button{width:48px;height:48px}
