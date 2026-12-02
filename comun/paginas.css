@@ -446,3 +446,18 @@ footer b{font-family:var(--f-titulo)}
 /* Aviso cuando termina una promo */
 .aviso-fin{background:rgba(252,40,3,.12);border:1px solid rgba(252,40,3,.5);border-radius:var(--r-m);padding:14px 16px;margin:0 0 18px;font-size:15px;line-height:1.5}
 .aviso-fin a{color:var(--crema);font-weight:700;text-underline-offset:3px}
+
+/* Portada de /herramientas/: flyers tocables y dos botones chicos, uno al lado del otro, debajo de las imágenes */
+.hero-der{min-width:0}
+.abanico img[data-abre]{cursor:pointer}
+.hero-btns-f{flex-wrap:nowrap;justify-content:center;gap:10px;margin-top:14px}
+.hero-btns-f .btn{width:auto;flex:0 1 auto;white-space:nowrap}
+@media (max-width:860px){.hero-g{gap:14px}.hero-der{order:2}}
+@media (max-width:520px){.hero-btns-f{gap:8px}.hero-btns-f .btn{width:auto;flex:1 1 0;min-width:0;padding:11px 8px;font-size:12.5px;gap:6px}.hero-btns-f .btn .wa-ico{width:16px;height:16px}}
+
+/* El carrusel de mayores descuentos vive en la portada, entre el título y los sellos */
+.hero-g{grid-template-columns:1fr!important}
+.hero-dest{margin-top:clamp(22px,4vw,36px)}
+.hero-dest .car-head{margin-bottom:8px}
+.hero-dest h2{font-size:clamp(22px,3.4vw,34px)}
+@media (max-width:520px){.hero-btns-f .btn{font-size:12px;padding:11px 6px;letter-spacing:0}.hero-btns-f .btn-wa{flex:1.35 1 0}.hero-btns-f .btn .wa-ico{display:none}}

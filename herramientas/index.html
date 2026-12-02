@@ -49,16 +49,21 @@
     <div class="hero-g">
       <div>
         <p class="eyebrow" id="h-eyebrow">Herramientas · Colonia del Sacramento</p>
-        <h1 id="h-titulo">Herramientas INGCO, Wadfow y Lüsqtoff en oferta.</h1>
+        <h1 id="h-titulo">Herramientas en oferta.</h1>
         <p class="lead" id="h-lead">Mirá el precio, elegí la tuya y pedila por WhatsApp. Te asesoramos antes de venderte.</p>
-        <div class="hero-btns">
+      </div>
+    </div>
+    <div id="destacadas" class="hero-dest" hidden>
+      <div class="car-head rv">
+        <div><p class="eyebrow">Destacadas</p><h2>Los mayores descuentos</h2></div>
+        <div class="car-flechas"><button type="button" data-car="car-dest" data-dir="-1" aria-label="Anteriores">←</button><button type="button" data-car="car-dest" data-dir="1" aria-label="Siguientes">→</button></div>
+      </div>
+      <div class="car-full"><div class="car" id="car-dest" aria-label="Herramientas con mayor descuento"></div></div>
+    </div>
+    <div class="hero-btns hero-btns-f">
           <a class="btn btn-wa" data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20quer%C3%ADa%20consultar%20por%20herramientas" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Consultá por WhatsApp</a>
           <a class="btn btn-sec" href="#ofertas">Ver todas las ofertas ↓</a>
         </div>
-        <div class="marcas" id="h-marcas" aria-label="Marcas"></div>
-      </div>
-      <div class="abanico" id="abanico" aria-hidden="true"></div>
-    </div>
     <ul class="sellos">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg><b>6 cuotas sin recargo</b><span>Con OCA o Visa, en el local.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M12 7v10M15 9.6c0-1.3-1.3-2-3-2s-3 .7-3 2 1.2 1.9 3 2.2 3 .9 3 2.3-1.3 2.2-3 2.2-3-.8-3-2.2"/></svg><b>Mercado Pago</b><span>Hasta 12 cuotas sin interés, con link de pago.</span></li>
@@ -76,16 +81,10 @@
   const marcas = [...new Set(L.map(f => f.b))], max = Math.max(...L.map(f => f.o));
   const marcasTxt = marcas.join(', ').replace(/, ([^,]*)$/, ' y $1');
   $('h-eyebrow').textContent = (O.nombre ? O.nombre + ' · ' : '') + 'Herramientas en Colonia';
-  $('h-titulo').innerHTML = `${L.length} herramientas en oferta: <b>hasta ${max}% OFF</b>.`;
-  $('h-lead').textContent = `${marcasTxt}, con el precio a la vista. Elegí la tuya y pedila por WhatsApp: te asesoramos antes de venderte.`;
-  $('h-marcas').innerHTML = marcas.map(m => `<span>${esc(m)}</span>`).join('');
+  $('h-titulo').innerHTML = `${L.length} Herramientas en oferta: <b>hasta ${max}% OFF</b>`;
+  $('h-lead').textContent = `${marcasTxt}: elegí la tuya y pedila por WhatsApp. Te asesoramos en el momento.`;
   const frases = [`Hasta ${max}% OFF`, `${L.length} herramientas en oferta`, '6 cuotas sin recargo con OCA o Visa', 'Envíos a todo el país', 'Te asesoramos antes de venderte'];
   $('cinta').innerHTML = [0, 1, 2, 3].map(() => frases.map(t => `<span>${esc(t)}</span>`).join('')).join('');
-  // Abanico: las tres con mayor descuento, de marcas distintas si se puede.
-  const orden = L.slice().sort((a, b) => b.o - a.o), fan = [];
-  orden.forEach(f => { if (fan.length < 3 && !fan.some(x => x.k === f.k)) fan.push(f); });
-  orden.forEach(f => { if (fan.length < 3 && !fan.includes(f)) fan.push(f); });
-  $('abanico').innerHTML = [fan[1], fan[2], fan[0]].filter(Boolean).map((f, i) => `<img src="/${f.f}" alt="" width="720" height="900" decoding="async"${i === 2 ? ' fetchpriority="high"' : ''}>`).join('');
 })();
 </script>
 
@@ -93,16 +92,6 @@
   <div class="wrap">
     <div class="sec-h rv"><p class="eyebrow">Buscá por tipo</p><h2>¿Qué estás buscando?</h2></div>
     <div class="tipos" id="tipos"></div>
-  </div>
-</section>
-
-<section id="destacadas" style="padding-top:0" hidden>
-  <div class="wrap">
-    <div class="car-head rv">
-      <div><p class="eyebrow">Destacadas</p><h2>Los mayores descuentos</h2></div>
-      <div class="car-flechas"><button type="button" data-car="car-dest" data-dir="-1" aria-label="Anteriores">←</button><button type="button" data-car="car-dest" data-dir="1" aria-label="Siguientes">→</button></div>
-    </div>
-    <div class="car-full"><div class="car" id="car-dest" aria-label="Herramientas con mayor descuento"></div></div>
   </div>
 </section>
 
@@ -322,7 +311,8 @@
     if (!desdeHistorial) { if (conEntrada) history.back(); else history.replaceState(null, '', urlFicha('')); }
     conEntrada = false;
   }
-  document.addEventListener('click', e => { const b = e.target.closest('.card-img'); if (!b) return; const f = LISTA.find(x => x.c === b.dataset.c); if (f) abrir(f); });
+  document.addEventListener('click', e => { const b = e.target.closest('.card-img,[data-abre]'); if (!b) return; const f = LISTA.find(x => x.c === (b.dataset.c || b.dataset.abre)); if (f) abrir(f); });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.abre) e.target.click(); });
   $('ficha-x').addEventListener('click', () => cerrar());
   ficha.addEventListener('click', e => { if (e.target === ficha) cerrar(); });
   ficha.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
