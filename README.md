@@ -6,3 +6,7 @@
   - Link filtrado: `/herramientas/?cat=jardin` (también `bateria`, `taladros`, `kits`, `obra`) y `?marca=ingco` (`wadfow`, `lusqtoff`).
   - Link a una herramienta: `/herramientas/?p=CÓDIGO` (ej. `?p=LM321`).
 - `datos/herramientas.js` — **Lista única** de herramientas en oferta. La usan la portada (sección Black Friday) y `/herramientas/`. Para cambiar un precio o sumar una herramienta se edita solo este archivo.
+- `/renner/` — Página de pinturas Renner en oferta: descuentos de la promo, ofertas con precio (con Mercado Pago), buscador, filtro por tipo y ficha de cada producto. Link filtrado: `/renner/?cat=maderas-majestic`; link a un producto: `/renner/?p=membrana-liquida-renner`.
+- `/renner/impermeabilizantes/` — Página de la membrana líquida Renner 2x1 (video antes/después, precio, WhatsApp y Mercado Pago). **No confundir con `/impermeabilizante/`**, que es La Casa del Impermeabilizante.
+- `datos/renner.js` — **Lista única** de productos Renner (precios y links de Mercado Pago incluidos). La usan la portada, `/renner/` y `/renner/impermeabilizantes/`.
+- `comun/` — Estilos y funciones que comparten las tres páginas nuevas (carrusel infinito, menú, ficha de producto, avisos al Pixel de Meta).
