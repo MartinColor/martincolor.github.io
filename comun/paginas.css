@@ -442,3 +442,7 @@ footer b{font-family:var(--f-titulo)}
 /* Flyers de Especial Navidad: se muestran enteros (los de Black Friday se recortan al recuadro del producto) */
 .card-img:has(img[src*="/navidad/"]){aspect-ratio:4/5}
 .card-img img[src*="/navidad/"]{position:static;width:100%;height:100%;max-width:100%;left:auto;top:auto;transform:none;object-fit:cover}
+
+/* Aviso cuando termina una promo */
+.aviso-fin{background:rgba(252,40,3,.12);border:1px solid rgba(252,40,3,.5);border-radius:var(--r-m);padding:14px 16px;margin:0 0 18px;font-size:15px;line-height:1.5}
+.aviso-fin a{color:var(--crema);font-weight:700;text-underline-offset:3px}

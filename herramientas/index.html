@@ -243,6 +243,7 @@
   const tarjeta = f => `<figure class="card"><button type="button" class="card-img" data-c="${esc(f.c)}" aria-label="Ver ${esc(f.n)}"><img src="/${f.f}" alt="${esc(f.b)} ${esc(f.n)}: antes ${f.a}, ahora ${f.p}" loading="lazy" decoding="async" width="720" height="900"><span class="card-off">${f.o}% OFF</span></button><p class="card-b">${esc(f.b)}</p><figcaption class="card-n">${esc(f.n)}</figcaption><p class="card-p"><b>${f.p}</b><s>${f.a}</s></p><a class="card-wa" data-c="${esc(f.c)}" href="${wa(f)}" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></figure>`;
 
   if (MARCAS.length) $('c-eyebrow').textContent = MARCAS.map(m => m.n).join(', ').replace(/, ([^,]*)$/, ' y $1');
+  if (window.MC_NAVIDAD && MC_NAVIDAD.terminada) { const a = document.createElement('p'); a.className = 'aviso-fin'; a.innerHTML = '<b>El Especial Navidad terminó el 31 de diciembre.</b> Los precios pueden haber cambiado: <a data-wa="general" href="https://wa.me/59891333337?text=' + encodeURIComponent('Hola Martín Color, quería consultar por las ofertas de herramientas vigentes') + '" target="_blank" rel="noopener">consultanos por WhatsApp</a>.'; $('ofertas').querySelector('.sec-h').after(a); }
   $('nota').textContent = (OFERTA.nota || '') + ' Tocá una foto para verla grande, o «WhatsApp» para pedirla.';
 
   // Carrusel infinito, menú y aparición suave: están en /comun/paginas.js (los comparten las tres páginas).
