@@ -138,3 +138,11 @@ a.card-img{text-decoration:none}
   .bn-g .hero-btns{order:3;margin-top:10px}
   .bn-g h1,.bn-g .bn-t{margin-top:12px}
 }
+
+/* El lema entra en un solo renglón en el celular */
+.lema p{white-space:nowrap}
+@media (max-width:600px){.lema p{font-size:clamp(8px,2.7vw,12px);letter-spacing:.12em}}
+/* Instagram debajo de «Dónde estamos» */
+#local .ig{margin-top:16px;background:var(--sup);border:1px solid var(--linea);color:var(--tinta)}
+#local .ig p{color:var(--suave)}
+#local .ig b{color:var(--tinta)}
