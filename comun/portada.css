@@ -105,3 +105,19 @@ a.card-img{text-decoration:none}
 .rubro-f .card-img img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .rubro:hover .rubro-f .card-img img{transform:translateY(-50.5%) scale(1.06)}
 @media (prefers-reduced-motion:reduce){.bn-pista .bn-s .bn-g>div:first-child>*,.bn-pista .bn-s .bn-v{opacity:1!important;animation:none!important}.marq-in,.bn-puntos button::before{animation:none!important}.bn-v.auto img{transition:none;transform:none!important}}
+
+/* ----- Estilo de marca (negro, rojo y crema) en la portada ----- */
+.bn-sello{background:var(--rojo-f);color:#fff;box-shadow:0 0 0 6px rgba(252,40,3,.2),0 16px 36px rgba(0,0,0,.5)}
+.rubro .tag{background:var(--rojo-f);color:#fff}
+.rubro i{color:var(--crema)}
+.rubro:hover i{color:#ff6a4d}
+.lema{background:#0f0f0f}
+.lema p{background:none;-webkit-text-fill-color:var(--rojo);color:var(--rojo);letter-spacing:.2em;font-size:12px}
+.marq span{-webkit-text-stroke:1px rgba(240,231,216,.45)}
+.marq span.lleno{color:var(--crema)}
+.marq span::after{content:"";display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--rojo);margin-left:.9em;vertical-align:middle}
+.bn-puntos button[aria-selected="true"]::before{background:linear-gradient(90deg,var(--rojo) 50%,var(--linea) 50%);background-size:200% 100%;background-position:100% 0}
+.bn-v.herr .card-img:nth-child(3){box-shadow:0 28px 64px rgba(0,0,0,.7),0 0 0 2px rgba(240,231,216,.35)}
+.card-ver:hover{border-color:var(--crema)}
+.band-promo{background:linear-gradient(180deg,#191919,#141414)}
+.ig{background:#1c1c1e}

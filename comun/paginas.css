@@ -340,3 +340,60 @@ footer{border-top:0}
 footer::before{content:"";display:block;height:1px;margin-bottom:34px;background:linear-gradient(90deg,transparent,var(--oro2) 30%,var(--oro) 50%,var(--oro2) 70%,transparent);opacity:.5}
 footer{padding-top:0}
 @media (prefers-reduced-motion:reduce){body,.hero h1 b,.bn-t b,.precio-g b,.ficha-p b,.btn-wa::after,.abanico img:nth-child(3),.memb-v,.wa-fab{animation:none}.rubros>*,.tipos>*,.sellos>*,.benef>*,.pasos>*,.ayuda>*,.mas-of>*,.pct>*,.datos>*{transition:none;transform:none!important;opacity:1!important}.sec-h h2::after,.car-head h2::after{transition:none;transform:none}}
+
+/* ====================== Estilo de marca: negro, rojo y crema ======================
+   Según el manual de Martín Color (feed de Canva): sin dorado. Títulos en letra gruesa y redondeada como en el feed;
+   la letra del logo (Michroma) queda para la marca, los números y los detalles. */
+:root{--f-tit2:"Montserrat Alternates","Montserrat",Arial,sans-serif; --crema:#f0e7d8;
+  --fondo:#141414; --sup:#1c1c1d; --sup2:#252526; --linea:#333336; --tinta:#f3ece0; --suave:#aaa4ad;
+  --oro:#f0e7d8; --oro2:#fc2803; --oro-g:linear-gradient(100deg,#ff7355 0%,#fc2803 40%,#d42200 72%,#ff7355 100%)}
+body{background:#141414}
+body::before{opacity:.1}
+h1,h2,h3{font-family:var(--f-tit2);font-weight:700;letter-spacing:-.012em}
+.hero h1,.bn-t{font-size:clamp(33px,5.6vw,62px);line-height:1.05;font-weight:800}
+.sec-h h2,.car-head h2{font-size:clamp(25px,3.5vw,38px);line-height:1.12}
+.rubro h3{font-size:clamp(22px,2.5vw,28px)}
+.eyebrow{color:var(--crema);font-weight:600;letter-spacing:.22em;font-size:11.5px}
+.eyebrow::before{background:var(--rojo);height:2px;width:28px}
+.claro .eyebrow{color:#232323}
+.lead{font-size:17px;line-height:1.65}
+/* Portada de cada página: negro profundo con un resplandor rojo y los círculos rojos de la marca */
+.hero::before{background:
+  radial-gradient(34% 44% at var(--mx,80%) var(--my,24%),rgba(240,231,216,.07),transparent 70%),
+  radial-gradient(62% 72% at 90% 14%,rgba(252,40,3,.24),transparent 62%),
+  linear-gradient(180deg,#1b1b1b,#141414)}
+.hero::after{opacity:1;background-image:none;-webkit-mask-image:none;mask-image:none;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(circle at calc(100% + 26px) -34px,var(--rojo) 0 118px,transparent 119px),
+  radial-gradient(circle at calc(100% - 150px) 22px,var(--rojo) 0 17px,transparent 18px)}
+@media (max-width:860px){.hero::after{background:radial-gradient(circle at calc(100% + 34px) -42px,var(--rojo) 0 92px,transparent 93px),radial-gradient(circle at calc(100% - 96px) 14px,var(--rojo) 0 11px,transparent 12px)}}
+/* Rojo en lo destacado, crema en los precios */
+.hero h1 b,.bn-t b{font-weight:800}
+.precio-g b,.ficha-p b{background:none;-webkit-text-fill-color:var(--crema);color:var(--crema);animation:none;text-shadow:none}
+.card-p b{color:var(--crema)}
+.card-p em,.ficha-p em,.card-of{color:#ff6a4d}
+.pct b{background:none;-webkit-text-fill-color:var(--rojo);color:var(--rojo)}
+.top::after,footer::before{background:linear-gradient(90deg,transparent,var(--rojo) 50%,transparent);opacity:.7}
+.sec-h h2::after,.car-head h2::after{background:var(--rojo);width:46px;height:3px;border-radius:2px}
+.btn-sec{border-color:rgba(240,231,216,.38);font-weight:600}
+.btn-sec:hover{border-color:var(--crema);color:var(--crema);background:rgba(240,231,216,.06)}
+.card,.rubro,.tipo,.mas-of a,.sellos li,.benef li,.pct div{background-color:var(--sup);background-image:linear-gradient(160deg,rgba(240,231,216,.05),rgba(240,231,216,.01))}
+.card:hover,.rubro:hover,.tipo:hover,.mas-of a:hover{border-color:var(--rojo);box-shadow:0 26px 58px rgba(0,0,0,.55),0 0 0 1px rgba(252,40,3,.35)}
+.card-img{box-shadow:none}
+.tipo svg,.sellos svg,.benef svg{background:rgba(252,40,3,.13);color:var(--rojo);box-shadow:none}
+.mas-of i{color:#ff6a4d}
+.local dd a{color:var(--crema)}
+.local dt{color:var(--rojo)}
+.memb-ult{background:var(--rojo-f);color:#fff}
+.memb-v{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(240,231,216,.18)}
+.abanico img{box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(240,231,216,.14)}
+.abanico img:nth-child(3){box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(240,231,216,.3)}
+.buscar:focus{border-color:var(--crema)}
+.ficha-g img{box-shadow:0 0 0 1px rgba(240,231,216,.18)}
+.marca small{color:var(--rojo)}
+.claro{background:var(--crema)}
+.claro h2{color:#1c1c1e}
+.pasos b,.ayuda b,.datos dd{font-family:var(--f-texto)}
+.pasos li::before{font-family:var(--f-titulo)}
+.cinta{background:var(--rojo-f)}
+.cinta span{font-weight:700;letter-spacing:.16em;font-size:12px}
+footer b{font-family:var(--f-titulo)}
