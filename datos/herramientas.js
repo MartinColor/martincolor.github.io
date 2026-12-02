@@ -106,6 +106,6 @@ window.MC_HERRAMIENTAS = [
 
 // Nombre y condiciones de la oferta vigente (lo muestra la página /herramientas/).
 window.MC_OFERTA = {
-  nombre: "Black Friday",
+  nombre: "Black Friday y Especial Navidad",
   nota: "Precios en dólares, IVA incluido, hasta agotar stock. En el local, hasta 6 cuotas sin recargo con OCA o Visa."
 };

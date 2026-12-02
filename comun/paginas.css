@@ -38,8 +38,8 @@ section{padding-block:clamp(48px,7vw,88px)}
 .marca{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;min-width:0}
 .marca img{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 1px var(--linea)}
 .marca b{font:400 13px/1.1 var(--f-titulo);letter-spacing:.08em;white-space:nowrap}
-.marca small{display:block;font:700 10px/1.2 var(--f-texto);letter-spacing:.16em;color:var(--rojo);text-transform:uppercase;margin-top:4px}
-.top nav{display:flex;gap:22px;font:600 13px/1 var(--f-texto);letter-spacing:.06em;text-transform:uppercase}
+.marca small{display:block;font:700 10px/1.2 var(--f-texto);letter-spacing:.16em;color:var(--rojo);text-transform:uppercase;margin-top:4px;white-space:nowrap}
+.top nav{display:flex;gap:18px;font:600 12px/1 var(--f-texto);letter-spacing:.06em;text-transform:uppercase}
 .top nav a{text-decoration:none;color:var(--suave);padding:10px 0;transition:color .15s;white-space:nowrap}
 .top nav a:hover{color:var(--tinta)}
 .top-wa{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font:800 14px/1 var(--f-texto);padding:12px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(37,211,102,.28)}

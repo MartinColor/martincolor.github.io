@@ -12,3 +12,4 @@
 - `comun/` — Estilos y funciones que comparten las tres páginas nuevas (carrusel infinito, menú, ficha de producto, avisos al Pixel de Meta).
 - `comun/pixel.js` — Pixel de Meta para toda la web. **Se activa pegando el ID** en la primera línea de código de ese archivo; con el ID vacío no carga nada. Avisa `Contact` (botones de WhatsApp), `ViewContent` (ficha de producto) e `InitiateCheckout` (botones de Mercado Pago).
 - `404.html`, `robots.txt`, `sitemap.xml` — Página de «no encontrada» y archivos para Google. Si la web pasa a un dominio propio, cambiar `martincolor.github.io` en `robots.txt` y `sitemap.xml`.
+- `/inicio/` — **Portada nueva, en prueba** (no reemplaza todavía a la portada publicada y no aparece en Google). Banner que desliza por pinturas, impermeabilizantes, herramientas, automotriz y color a medida; una entrada grande por rubro; carruseles **sin precios**. Estilos y código en `comun/portada.css` y `comun/portada.js`.
