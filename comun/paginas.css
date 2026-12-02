@@ -438,3 +438,7 @@ footer b{font-family:var(--f-titulo)}
 .ficha-x span{font-size:14px}
 .ficha-g{clear:both;margin-top:10px}
 @media (max-width:700px){.ficha-g{margin-top:8px}}
+
+/* Flyers de Especial Navidad: se muestran enteros (los de Black Friday se recortan al recuadro del producto) */
+.card-img:has(img[src*="/navidad/"]){aspect-ratio:4/5}
+.card-img img[src*="/navidad/"]{position:static;width:100%;height:100%;max-width:100%;left:auto;top:auto;transform:none;object-fit:cover}

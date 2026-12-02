@@ -578,7 +578,7 @@ footer.band{padding-block:56px 40px}
   <div class="wrap">
     <div class="cyber-head">
       <div class="head rv" style="margin:0">
-        <p class="eyebrow">Black Friday · INGCO y Wadfow</p>
+        <p class="eyebrow" id="bf-eyebrow">Black Friday · INGCO y Wadfow</p>
         <h2>100 herramientas en oferta: <b>15% OFF</b>, y seleccionadas al <b>20%</b> y <b>25% OFF</b>.</h2>
       </div>
       <p class="cuenta rv">Descuento sobre precio de lista · <b>51 INGCO</b>, <b>31 Wadfow</b>, <b>17 Lüsqtoff</b> y <b>1 Hyundai</b></p>
@@ -902,8 +902,9 @@ if (Date.now() >= fin.getTime()) {
 (() => {
   const BF = window.MC_HERRAMIENTAS || [];
   const g = document.getElementById('bfcat'); if (!g) return;
+  if (window.MC_NAVIDAD && MC_NAVIDAD.activa) { const e = document.getElementById('bf-eyebrow'); if (e) e.textContent = MC_NAVIDAD.nombre + ' · INGCO, Wadfow, Lüsqtoff y Hyundai'; }
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const wa = f => 'https://wa.me/59891333337?text=' + encodeURIComponent(`Hola Martín Color, quiero la oferta Black Friday: ${f.b} ${f.n} (código ${f.c}) a ${f.p} (${f.o}% OFF)`);
+  const wa = f => 'https://wa.me/59891333337?text=' + encodeURIComponent(`Hola Martín Color, quiero la oferta ${(window.MC_OFERTA && MC_OFERTA.nombre) || 'Black Friday'}: ${f.b} ${f.n} (código ${f.c}) a ${f.p} (${f.o}% OFF)`);
   g.innerHTML = BF.map((f,i) => `<figure class="fl" data-b="${f.k}"><button type="button" class="fl-img" data-i="${i}" aria-label="Ver flyer ${esc(f.n)}"><img src="/${f.f}" alt="Black Friday ${f.b} ${esc(f.n)}: antes ${f.a}, ahora ${f.p}" loading="lazy" width="720" height="900"></button><figcaption><span><s>${f.a}</s> <b>${f.p}</b> · ${f.o}%</span></figcaption><a class="bf-wa" href="${wa(f)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5z"/></svg>WhatsApp</a></figure>`).join('');
   document.querySelectorAll('.bf-t').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.bf-t').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
@@ -913,7 +914,7 @@ if (Date.now() >= fin.getTime()) {
   g.addEventListener('click', e => {
     const btn = e.target.closest('.fl-img'); if (!btn || !zoom) return;
     const f = BF[+btn.dataset.i];
-    document.getElementById('zimg').src = '/' + f.f; document.getElementById('zimg').alt = 'Flyer Black Friday ' + f.n;
+    document.getElementById('zimg').src = '/' + f.f; document.getElementById('zimg').alt = 'Flyer ' + ((window.MC_OFERTA && MC_OFERTA.nombre) || 'Black Friday') + ' ' + f.n;
     document.getElementById('zwa').href = wa(f);
     if (zoom.showModal) zoom.showModal(); else zoom.setAttribute('open','');
   });

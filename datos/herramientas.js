@@ -3,27 +3,27 @@
 // Para cambiar un precio, sumar o sacar una herramienta, editá esta lista y se actualiza en los dos lugares.
 // b = marca · k = marca para el filtro · c = código · n = nombre · a = precio antes · p = precio oferta · o = % OFF · f = flyer
 window.MC_HERRAMIENTAS = [
-  {"b": "INGCO", "k": "INGCO", "c": "CDLI1228", "n": "Taladro Atornillador A Bateria 12V C/ 2 Bat 1.5Ah + Cargador + Valija", "a": "USD 85,83", "p": "USD 68,66", "o": 20, "f": "flyers/bf/BF-INGCO-CDLI1228.jpg"},
+  {"b": "INGCO", "k": "INGCO", "c": "CDLI1228", "n": "Taladro Atornillador A Bateria 12V C/ 2 Bat 1.5Ah + Cargador + Valija", "a": "USD 85,83", "p": "USD 68,66", "o": 20, "f": "flyers/bf/BF-INGCO-CDLI1228.jpg", "fn": "flyers/navidad/NAV-INGCO-CDLI1228.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CDLI16682", "n": "Atornillador Compact A Bateria 16V M16 C 2 Bat Carg Valija", "a": "USD 120,79", "p": "USD 96,63", "o": 20, "f": "flyers/bf/BF-INGCO-CDLI16682.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CIWLI2040", "n": "Llave De Impacto A Bateria 400Nm 20V P20S Bl Con 2 Bat Carg + Valija", "a": "USD 198,37", "p": "USD 158,70", "o": 20, "f": "flyers/bf/BF-INGCO-CIWLI2040.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CKLI2059", "n": "Kit A Batería 20V P20S 5Pcs Brushless Motor C/Baterías, Cargador, Bolso Y Accesorios", "a": "USD 498,20", "p": "USD 398,56", "o": 20, "f": "flyers/bf/BF-INGCO-CKLI2059.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "COSLI23048", "n": "Super Combo A Bateria Llave De Impacto 400Nm 20V + Linterna Recargable + Dados Impacto", "a": "USD 209,45", "p": "USD 167,56", "o": 20, "f": "flyers/bf/BF-INGCO-COSLI23048.jpg"},
-  {"b": "INGCO", "k": "INGCO", "c": "LM321", "n": "Corta Cesped 1200W 32Cm", "a": "USD 138,53", "p": "USD 110,82", "o": 20, "f": "flyers/bf/BF-INGCO-LM321.jpg"},
+  {"b": "INGCO", "k": "INGCO", "c": "LM321", "n": "Corta Cesped 1200W 32Cm", "a": "USD 138,53", "p": "USD 110,82", "o": 20, "f": "flyers/bf/BF-INGCO-LM321.jpg", "fn": "flyers/navidad/NAV-INGCO-LM321.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CSTLI202522", "n": "Desmalezadora A Bateria P20S Bateria 20V C 2 Bat 4Ah Cargador", "a": "USD 429,77", "p": "USD 343,82", "o": 20, "f": "flyers/bf/BF-INGCO-CSTLI202522.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "GWP406", "n": "Motobomba A Nafta 7.5Hp 100Mm 4\" 1500L/Min", "a": "USD 371,00", "p": "USD 296,80", "o": 20, "f": "flyers/bf/BF-INGCO-GWP406.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "COS230914", "n": "Kit Combo Bolsos / Valija + Chaleco Portaherramientas", "a": "USD 121,90", "p": "USD 103,62", "o": 15, "f": "flyers/bf/BF-INGCO-COS230914.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "HTVT09028", "n": "Chaleco Portaherramientas Ajustable C/17 Bolsillos", "a": "USD 26,60", "p": "USD 22,61", "o": 15, "f": "flyers/bf/BF-INGCO-HTVT09028.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "HTBGL08", "n": "Bolso De Herramientas Con Base Reforzada 16\" Con 18 Bolsillos 15Kg", "a": "USD 31,80", "p": "USD 27,03", "o": 15, "f": "flyers/bf/BF-INGCO-HTBGL08.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "MG133281", "n": "Mini Torno 130W En Valija C 252 Accesorios", "a": "USD 83,12", "p": "USD 70,65", "o": 15, "f": "flyers/bf/BF-INGCO-MG133281.jpg"},
-  {"b": "INGCO", "k": "INGCO", "c": "AC25508", "n": "Compresor De Aire 50Lt 2,5Hp 96Db", "a": "USD 320,51", "p": "USD 272,43", "o": 15, "f": "flyers/bf/BF-INGCO-AC25508.jpg"},
+  {"b": "INGCO", "k": "INGCO", "c": "AC25508", "n": "Compresor De Aire 50Lt 2,5Hp 96Db", "a": "USD 320,51", "p": "USD 272,43", "o": 15, "f": "flyers/bf/BF-INGCO-AC25508.jpg", "fn": "flyers/navidad/NAV-INGCO-AC25508.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CRHLI16168", "n": "Rotomartillo 18Mm A Bateria 16V C/2 Baterias + Cargador + Valija + Accesorios", "a": "USD 148,85", "p": "USD 126,52", "o": 15, "f": "flyers/bf/BF-INGCO-CRHLI16168.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CABLI20782", "n": "Sopladora A Bateria 20V 2.7M3/Min Con 2 Baterias 2.0Ah Y Cargador", "a": "USD 95,40", "p": "USD 81,09", "o": 15, "f": "flyers/bf/BF-INGCO-CABLI20782.jpg"},
-  {"b": "INGCO", "k": "INGCO", "c": "CABLI203235", "n": "Sopladora A Bateria 20V P20S 8.5 M3/Min Con Bat Con Cargador", "a": "USD 102,76", "p": "USD 87,35", "o": 15, "f": "flyers/bf/BF-INGCO-CABLI203235.jpg"},
+  {"b": "INGCO", "k": "INGCO", "c": "CABLI203235", "n": "Sopladora A Bateria 20V P20S 8.5 M3/Min Con Bat Con Cargador", "a": "USD 102,76", "p": "USD 87,35", "o": 15, "f": "flyers/bf/BF-INGCO-CABLI203235.jpg", "fn": "flyers/navidad/NAV-INGCO-CABLI203235.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CAIRLI208", "n": "Atornillador Angular 80Nm A Bateria 20V P20S Con Accesorios + 2 Baterias 2.0Ah + Cargador+ Valija", "a": "USD 177,02", "p": "USD 150,47", "o": 15, "f": "flyers/bf/BF-INGCO-CAIRLI208.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CDGLI20012", "n": "Amoladora Recta A Bateria 20V 6Mm + 5 Puntas + 2 Bat 4.0Ah + Cargador + Valija", "a": "USD 189,74", "p": "USD 161,28", "o": 15, "f": "flyers/bf/BF-INGCO-CDGLI20012.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CGSLI2056", "n": "Mini Motosierra A Bateria 5\" P20S 20V Sin Bateria Sin Cargador", "a": "USD 73,14", "p": "USD 62,17", "o": 15, "f": "flyers/bf/BF-INGCO-CGSLI2056.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CGSLI20561", "n": "Mini Motosierra A Bateria 5\" P20S 20V + Bateria 2.0Ah + Cargador", "a": "USD 109,18", "p": "USD 92,80", "o": 15, "f": "flyers/bf/BF-INGCO-CGSLI20561.jpg"},
-  {"b": "INGCO", "k": "INGCO", "c": "CHTLI20462", "n": "Corta Cerco A Bateria 20V Con 2 Baterias 2.0Ah Y Cargador", "a": "USD 164,30", "p": "USD 139,66", "o": 15, "f": "flyers/bf/BF-INGCO-CHTLI20462.jpg"},
+  {"b": "INGCO", "k": "INGCO", "c": "CHTLI20462", "n": "Corta Cerco A Bateria 20V Con 2 Baterias 2.0Ah Y Cargador", "a": "USD 164,30", "p": "USD 139,66", "o": 15, "f": "flyers/bf/BF-INGCO-CHTLI20462.jpg", "fn": "flyers/navidad/NAV-INGCO-CHTLI20462.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CIDLI20868", "n": "Taladro Atornillador Percutor A Batería 20V P20S Brushless 86Nm C/2Baterías, Cargador, Valija Y Accesorios Cidli20", "a": "USD 227,90", "p": "USD 193,72", "o": 15, "f": "flyers/bf/BF-INGCO-CIDLI20868.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CIDLI208689", "n": "Taladro Atorn. Con Percutor A Bateria 86Nm 20V P20S Con 2 Baterias 4.0Ah + Cargador + Accesorios + Valija", "a": "USD 221,54", "p": "USD 188,31", "o": 15, "f": "flyers/bf/BF-INGCO-CIDLI208689.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CIDLI209687", "n": "Taladro Atornillador De Impacto A Bateria 20V P20S 96Nm + Accesorios Sin Bateria Sin Cargador", "a": "USD 115,54", "p": "USD 98,21", "o": 15, "f": "flyers/bf/BF-INGCO-CIDLI209687.jpg"},
@@ -56,9 +56,9 @@ window.MC_HERRAMIENTAS = [
   {"b": "INGCO", "k": "INGCO", "c": "DM410003", "n": "Tester Multimetro Digital 1000V Dc/Ac", "a": "USD 80,40", "p": "USD 68,34", "o": 15, "f": "flyers/bf/BF-INGCO-DM410003.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WGM1552", "n": "Desmalezadora Nafta 52Cc Gasolina 1.4Kg 2.2Hp", "a": "USD 139,92", "p": "USD 118,93", "o": 15, "f": "flyers/bf/BF-WADFOW-WGM1552.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WGM2543", "n": "Desmalezadora Nafta 42.7Cc Gasolina 1.25Kw", "a": "USD 118,72", "p": "USD 100,91", "o": 15, "f": "flyers/bf/BF-WADFOW-WGM2543.jpg"},
-  {"b": "Wadfow", "k": "WADFOW", "c": "WBLP552", "n": "Sopladora A Bateria 20V 2.7M³/Min Sin Bateria Sin Cargador", "a": "USD 28,62", "p": "USD 24,33", "o": 15, "f": "flyers/bf/BF-WADFOW-WBLP552.jpg"},
+  {"b": "Wadfow", "k": "WADFOW", "c": "WBLP552", "n": "Sopladora A Bateria 20V 2.7M³/Min Sin Bateria Sin Cargador", "a": "USD 28,62", "p": "USD 24,33", "o": 15, "f": "flyers/bf/BF-WADFOW-WBLP552.jpg", "fn": "flyers/navidad/NAV-WADFOW-WBLP552.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WCK20275", "n": "Kit Combo A Bateria 20V Taladro Atorn. Con Percutor 62Nm + Llave Impacto 330Nm + 2 Bat 2.0Ah + Cargador + Accesorios", "a": "USD 185,50", "p": "USD 157,68", "o": 15, "f": "flyers/bf/BF-WADFOW-WCK20275.jpg"},
-  {"b": "Wadfow", "k": "WADFOW", "c": "WCLP550", "n": "Mini Motosierra A Bateria 5\" 20V P20S S/Bat", "a": "USD 51,94", "p": "USD 44,15", "o": 15, "f": "flyers/bf/BF-WADFOW-WCLP550.jpg"},
+  {"b": "Wadfow", "k": "WADFOW", "c": "WCLP550", "n": "Mini Motosierra A Bateria 5\" 20V P20S S/Bat", "a": "USD 51,94", "p": "USD 44,15", "o": 15, "f": "flyers/bf/BF-WADFOW-WCLP550.jpg", "fn": "flyers/navidad/NAV-WADFOW-WCLP550.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WCLP562", "n": "Mini Motosierra 6\" A Bateria P20S 20V Brushless C/Cadena + Vaina + Llave Inglesa + Bat + Cargador", "a": "USD 140,15", "p": "USD 119,13", "o": 15, "f": "flyers/bf/BF-WADFOW-WCLP562.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WDT4B119", "n": "Set 119 Herramientas + Taladro Atorn. C/ Percutor 20V 62Nm + 2 Bat + Cargador + Valija", "a": "USD 183,62", "p": "USD 156,08", "o": 15, "f": "flyers/bf/BF-WADFOW-WDT4B119.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WLAP5322", "n": "Amoladora A Bateria Brushless 20V 4-1/2\" 115Mm + 2 Bat 4.0Ah + Cargador + Valija", "a": "USD 190,13", "p": "USD 161,61", "o": 15, "f": "flyers/bf/BF-WADFOW-WLAP5322.jpg"},
@@ -72,17 +72,17 @@ window.MC_HERRAMIENTAS = [
   {"b": "Wadfow", "k": "WADFOW", "c": "WKS1520", "n": "Pulverizador Fumigador 20Lt", "a": "USD 28,25", "p": "USD 24,01", "o": 15, "f": "flyers/bf/BF-WADFOW-WKS1520.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WEN3205", "n": "Corta Cesped 1300W 3500/Min 330Mm", "a": "USD 130,83", "p": "USD 111,21", "o": 15, "f": "flyers/bf/BF-WADFOW-WEN3205.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WHP1A13", "n": "Hidrolavadora 80Bar 1300W Con Accesorios", "a": "USD 179,14", "p": "USD 152,27", "o": 15, "f": "flyers/bf/BF-WADFOW-WHP1A13.jpg"},
-  {"b": "Wadfow", "k": "WADFOW", "c": "WHP3A14", "n": "Hidrolavadora 110Bar 1400W", "a": "USD 98,57", "p": "USD 83,78", "o": 15, "f": "flyers/bf/BF-WADFOW-WHP3A14.jpg"},
+  {"b": "Wadfow", "k": "WADFOW", "c": "WHP3A14", "n": "Hidrolavadora 110Bar 1400W", "a": "USD 98,57", "p": "USD 83,78", "o": 15, "f": "flyers/bf/BF-WADFOW-WHP3A14.jpg", "fn": "flyers/navidad/NAV-WADFOW-WHP3A14.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WMD151051", "n": "Taladro Percutor 1050W 13Mm 0-3000 Rpm Control Velocidad", "a": "USD 65,72", "p": "USD 55,86", "o": 15, "f": "flyers/bf/BF-WADFOW-WMD151051.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WXD151800", "n": "Sierra Ingletadora 255Mm 1800W + Disco + Bolsa", "a": "USD 246,97", "p": "USD 209,92", "o": 15, "f": "flyers/bf/BF-WADFOW-WXD151800.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WXM3512", "n": "Bordeadora 350W 11000/Min", "a": "USD 59,75", "p": "USD 50,79", "o": 15, "f": "flyers/bf/BF-WADFOW-WXM3512.jpg"},
-  {"b": "Wadfow", "k": "WADFOW", "c": "WVZ1515", "n": "Enrollador Manguera De Agua 1/2\" 15Mt 150Psi Retractil", "a": "USD 128,04", "p": "USD 108,83", "o": 15, "f": "flyers/bf/BF-WADFOW-WVZ1515.jpg"},
+  {"b": "Wadfow", "k": "WADFOW", "c": "WVZ1515", "n": "Enrollador Manguera De Agua 1/2\" 15Mt 150Psi Retractil", "a": "USD 128,04", "p": "USD 108,83", "o": 15, "f": "flyers/bf/BF-WADFOW-WVZ1515.jpg", "fn": "flyers/navidad/NAV-WADFOW-WVZ1515.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WVZ1520", "n": "Enrollador Manguera De Agua 1/2\" 20Mt 150Psi Retractil", "a": "USD 180,01", "p": "USD 153,01", "o": 15, "f": "flyers/bf/BF-WADFOW-WVZ1520.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WYP1E12", "n": "Manguera Riego Rollo 50Mt X 1/2\"", "a": "USD 56,28", "p": "USD 47,84", "o": 15, "f": "flyers/bf/BF-WADFOW-WYP1E12.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WYP1E20", "n": "Manguera Riego 20Mt X 1/2\"", "a": "USD 22,82", "p": "USD 19,40", "o": 15, "f": "flyers/bf/BF-WADFOW-WYP1E20.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WYP1E30", "n": "Manguera Riego 30Mt X 1/2\"", "a": "USD 34,23", "p": "USD 29,10", "o": 15, "f": "flyers/bf/BF-WADFOW-WYP1E30.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WEG1A181", "n": "Equipo Pistola De Pintar 500W 800Ml Boquilla Cobre", "a": "USD 50,88", "p": "USD 43,25", "o": 15, "f": "flyers/bf/BF-WADFOW-WEG1A181.jpg"},
-  {"b": "Wadfow", "k": "WADFOW", "c": "WEG2A26", "n": "Equipo Pistola De Pintar 550W 800Ml Boquilla Cobre", "a": "USD 58,30", "p": "USD 49,56", "o": 15, "f": "flyers/bf/BF-WADFOW-WEG2A26.jpg"},
+  {"b": "Wadfow", "k": "WADFOW", "c": "WEG2A26", "n": "Equipo Pistola De Pintar 550W 800Ml Boquilla Cobre", "a": "USD 58,30", "p": "USD 49,56", "o": 15, "f": "flyers/bf/BF-WADFOW-WEG2A26.jpg", "fn": "flyers/navidad/NAV-WADFOW-WEG2A26.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WWD11301", "n": "Soldadora Inverter 130Amp", "a": "USD 97,52", "p": "USD 82,89", "o": 15, "f": "flyers/bf/BF-WADFOW-WWD11301.jpg"},
   {"b": "Wadfow", "k": "WADFOW", "c": "WTB6A72", "n": "Carro Caja De Herramientas 3 Partes Metal Y Plastico C Ruedas", "a": "USD 228,17", "p": "USD 193,94", "o": 15, "f": "flyers/bf/BF-WADFOW-WTB6A72.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LCO1203-8B", "n": "Cortadora De Césped Eléctrica 12,5\" 1200W + Bolsa 30 Lt", "a": "USD 139,00", "p": "USD 104,25", "o": 25, "f": "flyers/bf/BF-LUSQTOFF-LCO1203-8B.jpg"},
@@ -110,3 +110,17 @@ window.MC_OFERTA = {
   nombre: "Black Friday y Especial Navidad",
   nota: "Precios en dólares, IVA incluido, hasta agotar stock. En el local, hasta 6 cuotas sin recargo con OCA o Visa."
 };
+
+// ===== Especial Navidad (10 al 31 de diciembre de 2026) =====
+// Desde el 10/12 las herramientas que tienen «fn» (flyer de Especial Navidad) muestran ese flyer y la oferta pasa a llamarse «Especial Navidad».
+// El cambio es automático (según la fecha de Uruguay). Para probarlo antes: agregar ?navidad=1 al link (ej. /herramientas/?navidad=1).
+// Para sumar más herramientas a Navidad: copiar el flyer a flyers/navidad/ y agregar su «fn» en la lista de arriba.
+window.MC_NAVIDAD = { desde: "2026-12-10T00:00:00-03:00", nombre: "Especial Navidad" };
+(() => {
+  const N = window.MC_NAVIDAD; let on = false;
+  try { on = Date.now() >= Date.parse(N.desde) || /[?&]navidad=1\b/.test(location.search); } catch (e) {}
+  if (!on) return;
+  N.activa = true;
+  window.MC_OFERTA.nombre = N.nombre;
+  window.MC_HERRAMIENTAS.forEach(f => { if (f.fn) { f.f = f.fn; f.nav = 1; } });
+})();

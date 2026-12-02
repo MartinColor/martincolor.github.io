@@ -146,3 +146,12 @@ a.card-img{text-decoration:none}
 #local .ig{margin-top:16px;background:var(--sup);border:1px solid var(--linea);color:var(--tinta)}
 #local .ig p{color:var(--suave)}
 #local .ig b{color:var(--tinta)}
+
+/* Flyers de Especial Navidad en la portada */
+.rubro-f .card-img img[src*="/navidad/"]{top:auto;transform:none}
+.rubro:hover .rubro-f .card-img img[src*="/navidad/"]{transform:scale(1.06)}
+.bn-v.herr .card-img:has(img[src*="/navidad/"]){width:40%}
+.bn-v.herr .card-img:has(img[src*="/navidad/"]):nth-child(1){left:2%;top:0}
+.bn-v.herr .card-img:has(img[src*="/navidad/"]):nth-child(2){right:2%;top:10%}
+.bn-v.herr .card-img:has(img[src*="/navidad/"]):nth-child(3){left:30%;bottom:0}
+@media (max-width:860px){.bn-v.herr .card-img:has(img[src*="/navidad/"]){width:36%}}
