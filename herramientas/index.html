@@ -249,8 +249,7 @@
   const carruseles = MC.carruseles, carrusel = (el, items) => MC.carrusel(el, items, tarjeta);
 
   // Destacadas: las de mayor descuento.
-  const minOff = Math.min(...LISTA.map(f => f.o));
-  let dest = LISTA.filter(f => f.o > minOff);
+  let dest = LISTA.filter(f => f.o >= 20);
   if (dest.length < 4) dest = LISTA.slice().sort((a, b) => b.o - a.o).slice(0, 10);
   if (dest.length) { $('destacadas').hidden = false; carrusel($('car-dest'), dest); }
 

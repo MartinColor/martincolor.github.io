@@ -1,4 +1,4 @@
-// Herramientas en oferta de Martín Color (INGCO, Wadfow y Lüsqtoff).
+// Herramientas en oferta de Martín Color (INGCO, Wadfow, Lüsqtoff y Hyundai).
 // UNA sola lista para toda la web: la usan la portada (sección Black Friday) y la página /herramientas/.
 // Para cambiar un precio, sumar o sacar una herramienta, editá esta lista y se actualiza en los dos lugares.
 // b = marca · k = marca para el filtro · c = código · n = nombre · a = precio antes · p = precio oferta · o = % OFF · f = flyer
@@ -101,7 +101,8 @@ window.MC_HERRAMIENTAS = [
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "FPL7", "n": "Fumigador Pulverizador 7 Litros", "a": "USD 12,90", "p": "USD 10,97", "o": 15, "f": "flyers/bf/BF-LUSQTOFF-FPL7.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "F16L-8", "n": "Fumigador Manual De Mochila 16 Litros", "a": "USD 21,00", "p": "USD 17,85", "o": 15, "f": "flyers/bf/BF-LUSQTOFF-F16L-8.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "KATL-8", "n": "Kit Amoladora 720W + Taladro 650W", "a": "USD 110,00", "p": "USD 93,50", "o": 15, "f": "flyers/bf/BF-LUSQTOFF-KATL-8.jpg"},
-  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LQCOM003", "n": "Combo Básico Profesional A Batería (Atl18-9B + Aml115-8B)", "a": "USD 179,00", "p": "USD 152,15", "o": 15, "f": "flyers/bf/BF-LUSQTOFF-LQCOM003.jpg"}
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LQCOM003", "n": "Combo Básico Profesional A Batería (Atl18-9B + Aml115-8B)", "a": "USD 179,00", "p": "USD 152,15", "o": 15, "f": "flyers/bf/BF-LUSQTOFF-LQCOM003.jpg"},
+  {"b": "Hyundai", "k": "HYUNDAI", "c": "HYBC430", "n": "Desmalezadora A Nafta 52Cc 1.9Hp Tanque 1.2L 2 Tiempos", "a": "USD 125,00", "p": "USD 110,00", "o": 12, "f": "flyers/bf/BF-HYUNDAI-HYBC430.jpg"}
 ];
 
 // Nombre y condiciones de la oferta vigente (lo muestra la página /herramientas/).
