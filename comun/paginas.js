@@ -16,7 +16,7 @@ window.MC = (() => {
     const prev = carruseles[el.id]; if (prev) prev.parar();
     const infinito = items.length >= 3;
     el.innerHTML = (infinito ? [0, 1, 2] : [0]).map(() => items.map(tarjeta).join('')).join('');
-    if (infinito) [...el.children].forEach((c, i) => { if (i < items.length || i >= items.length * 2) c.setAttribute('aria-hidden', 'true'); });
+    if (infinito) [...el.children].forEach((c, i) => { if (i < items.length || i >= items.length * 2) { c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a,button').forEach(x => x.tabIndex = -1); } });
     let ancho = 0, quieto, timer, pausa = 0, visible = false;
     const medirAncho = () => { const a = el.children[0], b = el.children[items.length]; ancho = infinito && a && b ? b.offsetLeft - a.offsetLeft : 0; };
     const centrar = () => { if (!ancho) return; if (el.scrollLeft < ancho * .5) el.scrollLeft += ancho; else if (el.scrollLeft > ancho * 1.5) el.scrollLeft -= ancho; };

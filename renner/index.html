@@ -10,11 +10,15 @@
 <meta property="og:image" content="https://martincolor.github.io/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#111111">
+<link rel="icon" type="image/png" href="/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="/comun/paginas.css">
+<script src="/datos/renner.js"></script>
+<script src="/comun/pixel.js" defer></script>
 </head>
 <body>
 <!-- Página de pinturas Renner de Martín Color. Los productos salen de /datos/renner.js (la misma lista que usa la portada). -->
@@ -35,7 +39,7 @@
       <a href="/herramientas/">Herramientas</a>
       <a href="/">Portada</a>
     </nav>
-    <a class="top-wa" data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20quer%C3%ADa%20consultar%20por%20la%20promo%20de%20pinturas%20Renner" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+    <a class="top-wa" aria-label="Escribinos por WhatsApp" data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20quer%C3%ADa%20consultar%20por%20la%20promo%20de%20pinturas%20Renner" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
     <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir el menú" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -66,6 +70,17 @@
     </ul>
   </div>
 </section>
+
+<script>
+// Descuentos, vigencia y cinta de la promo (va acá arriba para que la página no «salte» al cargar).
+(() => {
+  const PROMO = window.MC_RENNER_PROMO || {}, $ = id => document.getElementById(id), esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  if (PROMO.descuentos) $('pct').innerHTML = PROMO.descuentos.map(d => `<div><b>${esc(d[0])}</b><span>${esc(d[1])}</span></div>`).join('');
+  if (PROMO.vigencia) { $('vigencia').hidden = false; $('vigencia').lastElementChild.textContent = PROMO.vigencia; }
+  const frases = ['Hasta 40% off en pinturas Renner', 'Te asesoramos antes de venderte', 'Colores a medida', '6 cuotas sin recargo con OCA o Visa', 'Envíos a todo el país'];
+  $('cinta').innerHTML = [0, 1, 2, 3].map(() => frases.map(t => `<span>${esc(t)}</span>`).join('')).join('');
+})();
+</script>
 
 <section id="con-precio" style="padding-block:clamp(36px,5vw,64px) 0" hidden>
   <div class="wrap">
@@ -187,7 +202,6 @@
 
 <a class="wa-fab" data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20quer%C3%ADa%20consultar%20por%20la%20promo%20de%20pinturas%20Renner" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 
-<script src="/datos/renner.js"></script>
 <script src="/comun/paginas.js"></script>
 <script src="/comun/pinturas.js"></script>
 <script>
@@ -195,11 +209,6 @@
   const {esc, sinTildes} = MC, P = MCP.LISTA, PROMO = window.MC_RENNER_PROMO || {};
   const $ = id => document.getElementById(id);
 
-  // Portada de la página: descuentos, vigencia y cinta.
-  if (PROMO.descuentos) $('pct').innerHTML = PROMO.descuentos.map(d => `<div><b>${esc(d[0])}</b><span>${esc(d[1])}</span></div>`).join('');
-  if (PROMO.vigencia) { $('vigencia').hidden = false; $('vigencia').lastElementChild.textContent = PROMO.vigencia; }
-  const frases = ['Hasta 40% off en pinturas Renner', 'Te asesoramos antes de venderte', 'Colores a medida', '6 cuotas sin recargo con OCA o Visa', 'Envíos a todo el país'];
-  $('cinta').innerHTML = [0, 1, 2, 3].map(() => frases.map(t => `<span>${esc(t)}</span>`).join('')).join('');
   $('nota').textContent = PROMO.nota || '';
   $('nota-mp').textContent = PROMO.notaMp || '';
 

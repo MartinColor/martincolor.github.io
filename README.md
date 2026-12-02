@@ -10,3 +10,5 @@
 - `/renner/impermeabilizantes/` — Página de la membrana líquida Renner 2x1 (video antes/después, precio, WhatsApp y Mercado Pago). **No confundir con `/impermeabilizante/`**, que es La Casa del Impermeabilizante.
 - `datos/renner.js` — **Lista única** de productos Renner (precios y links de Mercado Pago incluidos). La usan la portada, `/renner/` y `/renner/impermeabilizantes/`.
 - `comun/` — Estilos y funciones que comparten las tres páginas nuevas (carrusel infinito, menú, ficha de producto, avisos al Pixel de Meta).
+- `comun/pixel.js` — Pixel de Meta para toda la web. **Se activa pegando el ID** en la primera línea de código de ese archivo; con el ID vacío no carga nada. Avisa `Contact` (botones de WhatsApp), `ViewContent` (ficha de producto) e `InitiateCheckout` (botones de Mercado Pago).
+- `404.html`, `robots.txt`, `sitemap.xml` — Página de «no encontrada» y archivos para Google. Si la web pasa a un dominio propio, cambiar `martincolor.github.io` en `robots.txt` y `sitemap.xml`.

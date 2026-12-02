@@ -10,10 +10,15 @@
 <meta property="og:image" content="https://martincolor.github.io/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#111111">
+<link rel="icon" type="image/png" href="/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="/comun/paginas.css">
+<script src="/datos/herramientas.js"></script>
+<script src="/comun/pixel.js" defer></script>
 </head>
 <body>
 
@@ -32,7 +37,7 @@
       <a href="/renner/">Pinturas Renner</a>
       <a href="/">Portada</a>
     </nav>
-    <a class="top-wa" data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20quer%C3%ADa%20consultar%20por%20herramientas" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+    <a class="top-wa" aria-label="Escribinos por WhatsApp" data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20quer%C3%ADa%20consultar%20por%20herramientas" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
     <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir el menú" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -63,6 +68,27 @@
     </ul>
   </div>
 </section>
+
+<script>
+// Textos de la portada de la página, según la lista (va acá arriba para que la página no «salte» al cargar).
+(() => {
+  const L = window.MC_HERRAMIENTAS || [], O = window.MC_OFERTA || {}; if (!L.length) return;
+  const $ = id => document.getElementById(id), esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const marcas = [...new Set(L.map(f => f.b))], max = Math.max(...L.map(f => f.o));
+  const marcasTxt = marcas.join(', ').replace(/, ([^,]*)$/, ' y $1');
+  $('h-eyebrow').textContent = (O.nombre ? O.nombre + ' · ' : '') + 'Herramientas en Colonia';
+  $('h-titulo').innerHTML = `${L.length} herramientas en oferta: <b>hasta ${max}% OFF</b>.`;
+  $('h-lead').textContent = `${marcasTxt}, con el precio a la vista. Elegí la tuya y pedila por WhatsApp: te asesoramos antes de venderte.`;
+  $('h-marcas').innerHTML = marcas.map(m => `<span>${esc(m)}</span>`).join('');
+  const frases = [`Hasta ${max}% OFF`, `${L.length} herramientas en oferta`, '6 cuotas sin recargo con OCA o Visa', 'Envíos a todo el país', 'Te asesoramos antes de venderte'];
+  $('cinta').innerHTML = [0, 1, 2, 3].map(() => frases.map(t => `<span>${esc(t)}</span>`).join('')).join('');
+  // Abanico: las tres con mayor descuento, de marcas distintas si se puede.
+  const orden = L.slice().sort((a, b) => b.o - a.o), fan = [];
+  orden.forEach(f => { if (fan.length < 3 && !fan.some(x => x.k === f.k)) fan.push(f); });
+  orden.forEach(f => { if (fan.length < 3 && !fan.includes(f)) fan.push(f); });
+  $('abanico').innerHTML = [fan[1], fan[2], fan[0]].filter(Boolean).map((f, i) => `<img src="/${f.f}" alt="" width="720" height="900" decoding="async"${i === 2 ? ' fetchpriority="high"' : ''}>`).join('');
+})();
+</script>
 
 <section id="tipos-sec" style="padding-block:clamp(36px,5vw,64px) clamp(40px,6vw,72px)">
   <div class="wrap">
@@ -183,7 +209,6 @@
 
 <a class="wa-fab" data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20quer%C3%ADa%20consultar%20por%20herramientas" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 
-<script src="/datos/herramientas.js"></script>
 <script src="/comun/paginas.js"></script>
 <script>
 (() => {
@@ -218,23 +243,7 @@
 
   const tarjeta = f => `<figure class="card"><button type="button" class="card-img" data-c="${esc(f.c)}" aria-label="Ver ${esc(f.n)}"><img src="/${f.f}" alt="${esc(f.b)} ${esc(f.n)}: antes ${f.a}, ahora ${f.p}" loading="lazy" decoding="async" width="720" height="900"><span class="card-off">${f.o}% OFF</span></button><p class="card-b">${esc(f.b)}</p><figcaption class="card-n">${esc(f.n)}</figcaption><p class="card-p"><b>${f.p}</b><s>${f.a}</s></p><a class="card-wa" data-c="${esc(f.c)}" href="${wa(f)}" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></figure>`;
 
-  // Textos de la portada de la página, según la lista.
-  if (LISTA.length) {
-    const offs = [...new Set(LISTA.map(f => f.o))].sort((a, b) => a - b);
-    const marcasTxt = MARCAS.map(m => m.n).join(', ').replace(/, ([^,]*)$/, ' y $1');
-    $('h-eyebrow').textContent = (OFERTA.nombre ? OFERTA.nombre + ' · ' : '') + 'Herramientas en Colonia';
-    $('h-titulo').innerHTML = `${LISTA.length} herramientas en oferta: <b>hasta ${offs[offs.length - 1]}% OFF</b>.`;
-    $('h-lead').textContent = `${marcasTxt}, con el precio a la vista. Elegí la tuya y pedila por WhatsApp: te asesoramos antes de venderte.`;
-    $('c-eyebrow').textContent = marcasTxt;
-    $('h-marcas').innerHTML = MARCAS.map(m => `<span>${esc(m.n)}</span>`).join('');
-    const frases = [`Hasta ${offs[offs.length - 1]}% OFF`, `${LISTA.length} herramientas en oferta`, '6 cuotas sin recargo con OCA o Visa', 'Envíos a todo el país', 'Te asesoramos antes de venderte'];
-    $('cinta').innerHTML = [0, 1, 2, 3].map(() => frases.map(t => `<span>${esc(t)}</span>`).join('')).join('');
-    // Abanico de la portada: las tres con mayor descuento, de marcas distintas si se puede.
-    const orden = LISTA.slice().sort((a, b) => b.o - a.o), fan = [];
-    orden.forEach(f => { if (fan.length < 3 && !fan.some(x => x.k === f.k)) fan.push(f); });
-    orden.forEach(f => { if (fan.length < 3 && !fan.includes(f)) fan.push(f); });
-    $('abanico').innerHTML = [fan[1], fan[2], fan[0]].filter(Boolean).map(f => `<img src="/${f.f}" alt="" width="720" height="900" decoding="async">`).join('');
-  }
+  if (MARCAS.length) $('c-eyebrow').textContent = MARCAS.map(m => m.n).join(', ').replace(/, ([^,]*)$/, ' y $1');
   $('nota').textContent = (OFERTA.nota || '') + ' Tocá una foto para verla grande, o «WhatsApp» para pedirla.';
 
   // Carrusel infinito, menú y aparición suave: están en /comun/paginas.js (los comparten las tres páginas).
