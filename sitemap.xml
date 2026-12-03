@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Si la web pasa a un dominio propio, cambiar acá (y en robots.txt) martincolor.github.io por el dominio nuevo. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://martincolor.github.io/</loc></url>
-  <url><loc>https://martincolor.github.io/catalogo/</loc></url>
-  <url><loc>https://martincolor.github.io/herramientas/</loc></url>
-  <url><loc>https://martincolor.github.io/renner/</loc></url>
-  <url><loc>https://martincolor.github.io/renner/impermeabilizantes/</loc></url>
-  <url><loc>https://martincolor.github.io/impermeabilizante/</loc></url>
+  <url><loc>https://martincolor.com/</loc></url>
+  <url><loc>https://martincolor.com/catalogo/</loc></url>
+  <url><loc>https://martincolor.com/herramientas/</loc></url>
+  <url><loc>https://martincolor.com/renner/</loc></url>
+  <url><loc>https://martincolor.com/renner/impermeabilizantes/</loc></url>
+  <url><loc>https://martincolor.com/impermeabilizante/</loc></url>
 </urlset>
