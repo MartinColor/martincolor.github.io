@@ -1,7 +1,7 @@
 // Herramientas en oferta de Martín Color (INGCO, Wadfow, Lüsqtoff y Hyundai).
 // UNA sola lista para toda la web: la usan la portada (sección Black Friday) y la página /herramientas/.
 // Para cambiar un precio, sumar o sacar una herramienta, editá esta lista y se actualiza en los dos lugares.
-// b = marca · k = marca para el filtro · c = código · n = nombre · a = precio antes · p = precio oferta · o = % OFF (0 = sin descuento: precio de lista, no muestra «antes» ni OFF) · f = flyer · x = 1 si es exenta de IVA
+// b = marca · k = marca para el filtro · c = código · n = nombre · a = precio antes · p = precio oferta · o = % OFF (0 = sin descuento: precio de lista, no muestra «antes» ni OFF) · f = flyer · x = 1 si es exenta de IVA (hoy solo la desmalezadora Hyundai)
 window.MC_HERRAMIENTAS = [
   {"b": "INGCO", "k": "INGCO", "c": "CDLI1228", "n": "Taladro Atornillador A Bateria 12V C/ 2 Bat 1.5Ah + Cargador + Valija", "a": "USD 85,83", "p": "USD 68,66", "o": 20, "f": "flyers/bf/BF-INGCO-CDLI1228.jpg", "fn": "flyers/navidad/NAV-INGCO-CDLI1228.jpg"},
   {"b": "INGCO", "k": "INGCO", "c": "CDLI16682", "n": "Atornillador Compact A Bateria 16V M16 C 2 Bat Carg Valija", "a": "USD 120,79", "p": "USD 96,63", "o": 20, "f": "flyers/bf/BF-INGCO-CDLI16682.jpg", "fn": "flyers/navidad/NAV-INGCO-CDLI16682.jpg"},
@@ -89,7 +89,7 @@ window.MC_HERRAMIENTAS = [
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LCO-1640B", "n": "Cortadora De Césped Eléctrica 16\" 1600W + Bolsa 40 Lt", "a": "USD 219,00", "p": "USD 219,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LCO-1640B.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LQ520B", "n": "Cortadora De Césped A Nafta Autopropulsada 6,5 Hp + Bolsa 60 Lt", "a": "USD 519,00", "p": "USD 519,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LQ520B.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "BL600-8", "n": "Bordeadora 600W Telescópica 5 Posiciones", "a": "USD 73,30", "p": "USD 73,30", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-BL600-8.jpg"},
-  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LD52-7", "n": "Desmalezadora 52Cc", "a": "USD 99,00", "p": "USD 99,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LD52-7.jpg", "x": 1},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LD52-7", "n": "Desmalezadora 52Cc", "a": "USD 99,00", "p": "USD 99,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LD52-7.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "BL1200-8", "n": "Bordeadora 1200W Carretel Y Disco", "a": "USD 114,50", "p": "USD 114,50", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-BL1200-8.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "SPL2400-8", "n": "Soplador Aspirador Eléctrico 2400W · Corta, Tritura Y Embolsa", "a": "USD 68,30", "p": "USD 68,30", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-SPL2400-8.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LAPL3,6-8BK", "n": "Hidrolavadora A Batería C/2 Bat 2.0Ah + Cargador", "a": "USD 166,00", "p": "USD 166,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LAPL36-8BK.jpg"},
@@ -97,9 +97,9 @@ window.MC_HERRAMIENTAS = [
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "ESL2000-8", "n": "Electrosierra 2000W 16\"", "a": "USD 139,00", "p": "USD 139,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-ESL2000-8.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "MML40-9BK", "n": "Motosierra A Batería C/2 Bat 2.0Ah + Cargador", "a": "USD 109,00", "p": "USD 109,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-MML40-9BK.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "SSL115-9BK", "n": "Sierra Sable A Batería C/2 Bat 4.0Ah + Cargador + Maletín · Black Series", "a": "USD 198,00", "p": "USD 198,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-SSL115-9BK.jpg"},
-  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "FPL5", "n": "Fumigador Pulverizador 5 Litros", "a": "USD 11,40", "p": "USD 11,40", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-FPL5.jpg", "x": 1},
-  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "FPL7", "n": "Fumigador Pulverizador 7 Litros", "a": "USD 12,90", "p": "USD 12,90", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-FPL7.jpg", "x": 1},
-  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "F16L-8", "n": "Fumigador Manual De Mochila 16 Litros", "a": "USD 21,00", "p": "USD 21,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-F16L-8.jpg", "x": 1},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "FPL5", "n": "Fumigador Pulverizador 5 Litros", "a": "USD 11,40", "p": "USD 11,40", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-FPL5.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "FPL7", "n": "Fumigador Pulverizador 7 Litros", "a": "USD 12,90", "p": "USD 12,90", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-FPL7.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "F16L-8", "n": "Fumigador Manual De Mochila 16 Litros", "a": "USD 21,00", "p": "USD 21,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-F16L-8.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "KATL-8", "n": "Kit Amoladora 720W + Taladro 650W", "a": "USD 110,00", "p": "USD 110,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-KATL-8.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LQCOM003", "n": "Combo Básico Profesional A Batería (Atl18-9B + Aml115-8B)", "a": "USD 179,00", "p": "USD 179,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LQCOM003.jpg"},
   {"b": "Hyundai", "k": "HYUNDAI", "c": "HYBC430", "n": "Desmalezadora A Nafta 52Cc 1.9Hp Tanque 1.2L 2 Tiempos", "a": "USD 125,00", "p": "USD 110,00", "o": 12, "f": "flyers/bf/BF-HYUNDAI-HYBC430.jpg", "fn": "flyers/navidad/NAV-HYUNDAI-HYBC430.jpg", "x": 1}
@@ -108,7 +108,7 @@ window.MC_HERRAMIENTAS = [
 // Nombre y condiciones de la oferta vigente (lo muestra la página /herramientas/).
 window.MC_OFERTA = {
   nombre: "Black Friday y Especial Navidad",
-  nota: "Precios en dólares, hasta agotar stock. IVA incluido, salvo en las herramientas marcadas como exentas de IVA. En el local, hasta 6 cuotas sin recargo con OCA o Visa."
+  nota: "Precios en dólares, hasta agotar stock. IVA incluido, salvo la desmalezadora Hyundai, que es exenta de IVA. En el local, hasta 6 cuotas sin recargo con OCA o Visa."
 };
 
 // ===== Especial Navidad (10 al 31 de diciembre de 2026) =====
