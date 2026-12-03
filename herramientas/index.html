@@ -81,9 +81,9 @@
   const marcas = [...new Set(L.map(f => f.b))], max = Math.max(...L.map(f => f.o));
   const marcasTxt = marcas.join(', ').replace(/, ([^,]*)$/, ' y $1');
   $('h-eyebrow').textContent = (O.nombre ? O.nombre + ' · ' : '') + 'Herramientas en Colonia';
-  $('h-titulo').innerHTML = `${L.length} Herramientas en oferta: <b>hasta ${max}% OFF</b>`;
+  $('h-titulo').innerHTML = `${L.filter(f => f.o).length} Herramientas en oferta: <b>hasta ${max}% OFF</b>`;
   $('h-lead').textContent = `${marcasTxt}: elegí la tuya y pedila por WhatsApp. Te asesoramos en el momento.`;
-  const frases = [`Hasta ${max}% OFF`, `${L.length} herramientas en oferta`, '6 cuotas sin recargo con OCA o Visa', 'Envíos a todo el país', 'Te asesoramos antes de venderte'];
+  const frases = [`Hasta ${max}% OFF`, `${L.filter(f => f.o).length} herramientas en oferta`, '6 cuotas sin recargo con OCA o Visa', 'Envíos a todo el país', 'Te asesoramos antes de venderte'];
   $('cinta').innerHTML = [0, 1, 2, 3].map(() => frases.map(t => `<span>${esc(t)}</span>`).join('')).join('');
 })();
 </script>
@@ -219,7 +219,7 @@
   // Mensaje de WhatsApp: el mismo texto que usa la portada.
   const WA = 'https://wa.me/59891333337?text=';
   const nombreOferta = OFERTA.nombre ? 'la oferta ' + OFERTA.nombre : 'la oferta';
-  const wa = f => WA + encodeURIComponent(`Hola Martín Color, quiero ${nombreOferta}: ${f.b} ${f.n} (código ${f.c}) a ${f.p} (${f.o}% OFF)`);
+  const wa = f => WA + encodeURIComponent(`Hola Martín Color, quiero ${nombreOferta}: ${f.b} ${f.n} (código ${f.c}) a ${f.p}${f.o ? ` (${f.o}% OFF)` : ''}`);
   const valor = f => parseFloat(String(f.p).replace(/[^\d,]/g, '').replace(',', '.')) || undefined;
 
   // Medición: si la web tiene el Pixel de Meta instalado, avisa cada consulta y cada producto visto. Si no, no hace nada.
@@ -229,7 +229,7 @@
     medir('Contact', a.dataset.c ? LISTA.find(f => f.c === a.dataset.c) : null, {origen: a.dataset.wa || 'producto'});
   });
 
-  const tarjeta = f => `<figure class="card"><button type="button" class="card-img" data-c="${esc(f.c)}" aria-label="Ver ${esc(f.n)}"><img src="/${f.f}" alt="${esc(f.b)} ${esc(f.n)}: antes ${f.a}, ahora ${f.p}" loading="lazy" decoding="async" width="720" height="900"><span class="card-off">${f.o}% OFF</span></button><p class="card-b">${esc(f.b)}</p><figcaption class="card-n">${esc(f.n)}</figcaption><p class="card-p"><b>${f.p}</b><s>${f.a}</s></p><a class="card-wa" data-c="${esc(f.c)}" href="${wa(f)}" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></figure>`;
+  const tarjeta = f => `<figure class="card"><button type="button" class="card-img" data-c="${esc(f.c)}" aria-label="Ver ${esc(f.n)}"><img src="/${f.f}" alt="${esc(f.b)} ${esc(f.n)}: ${f.o ? `antes ${f.a}, ahora ${f.p}` : f.p}" loading="lazy" decoding="async" width="720" height="900">${f.o ? `<span class="card-off">${f.o}% OFF</span>` : ''}</button><p class="card-b">${esc(f.b)}${f.x ? ' · Exento de IVA' : ''}</p><figcaption class="card-n">${esc(f.n)}</figcaption><p class="card-p"><b>${f.p}</b>${f.o ? `<s>${f.a}</s>` : ''}</p><a class="card-wa" data-c="${esc(f.c)}" href="${wa(f)}" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></figure>`;
 
   if (MARCAS.length) $('c-eyebrow').textContent = MARCAS.map(m => m.n).join(', ').replace(/, ([^,]*)$/, ' y $1');
   if (window.MC_NAVIDAD && MC_NAVIDAD.terminada) { const a = document.createElement('p'); a.className = 'aviso-fin'; a.innerHTML = '<b>El Especial Navidad terminó el 31 de diciembre.</b> Los precios pueden haber cambiado: <a data-wa="general" href="https://wa.me/59891333337?text=' + encodeURIComponent('Hola Martín Color, quería consultar por las ofertas de herramientas vigentes') + '" target="_blank" rel="noopener">consultanos por WhatsApp</a>.'; $('ofertas').querySelector('.sec-h').after(a); }
@@ -283,9 +283,9 @@
     actual = f;
     $('f-img').src = '/' + f.f; $('f-img').alt = `${f.b} ${f.n}`;
     $('f-marca').textContent = f.b; $('f-nombre').textContent = f.n; $('f-cod').textContent = 'Código ' + f.c;
-    $('f-antes').textContent = 'Antes ' + f.a; $('f-precio').textContent = f.p; $('f-off').textContent = f.o + '% OFF';
+    $('f-antes').textContent = f.o ? 'Antes ' + f.a : ''; $('f-precio').textContent = f.p; $('f-off').textContent = f.o ? f.o + '% OFF' : '';
     $('f-wa').href = wa(f); $('f-wa').dataset.c = f.c;
-    $('f-nota').textContent = OFERTA.nota || '';
+    $('f-nota').textContent = (f.x ? 'Exento de IVA. ' : '') + (OFERTA.nota || '');
     let otras = LISTA.filter(x => x !== f && x._r.some(r => f._r.includes(r)));
     if (otras.length < 4) otras = LISTA.filter(x => x !== f && x.k === f.k);
     if (otras.length < 4) otras = LISTA.filter(x => x !== f);

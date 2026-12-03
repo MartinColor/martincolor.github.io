@@ -15,12 +15,12 @@
     const max = Math.max(...L.map(f => f.o)), min = Math.min(...L.map(f => f.o)), orden = L.slice().sort((a, b) => b.o - a.o), fan = [];
     orden.forEach(f => { if (fan.length < 3 && !fan.some(x => x.k === f.k)) fan.push(f); });
     orden.forEach(f => { if (fan.length < 3 && !fan.includes(f)) fan.push(f); });
-    $('bn-herr').innerHTML = `${L.length} herramientas en oferta: <b>hasta ${max}% OFF</b>.`;
+    $('bn-herr').innerHTML = `${L.filter(f => f.o).length} herramientas en oferta: <b>hasta ${max}% OFF</b>.`;
     $('bn-herr-v').innerHTML = [fan[1], fan[2], fan[0]].filter(Boolean).map(f => `<span class="card-img">${recorte(f)}</span>`).join('');
     $('rubro-herr').innerHTML = recorte(fan[0]); $('rubro-herr-t').textContent = (window.MC_NAVIDAD && MC_NAVIDAD.terminada) ? 'Consultá los precios' : `Hasta ${max}% OFF`;
     // Carrusel de herramientas (sin precio)
     let dest = L.filter(f => f.o >= 20); if (dest.length < 4) dest = orden.slice(0, 10);
-    const tHerr = f => `<figure class="card"><a class="card-img" href="/herramientas/?p=${encodeURIComponent(f.c)}" aria-label="Ver ${esc(f.n)}">${recorte(f)}<span class="card-off">${f.o}% OFF</span></a><p class="card-b">${esc(f.b)}</p><figcaption class="card-n">${esc(f.n)}</figcaption><a class="card-ver" href="/herramientas/?p=${encodeURIComponent(f.c)}">Ver precio →</a></figure>`;
+    const tHerr = f => `<figure class="card"><a class="card-img" href="/herramientas/?p=${encodeURIComponent(f.c)}" aria-label="Ver ${esc(f.n)}">${recorte(f)}${f.o ? `<span class="card-off">${f.o}% OFF</span>` : ''}</a><p class="card-b">${esc(f.b)}</p><figcaption class="card-n">${esc(f.n)}</figcaption><a class="card-ver" href="/herramientas/?p=${encodeURIComponent(f.c)}">Ver precio →</a></figure>`;
     $('herr').hidden = false; MC.carrusel($('car-herr'), dest, tHerr);
   }
   if (R.length) {
