@@ -114,6 +114,20 @@ window.MC_HERRAMIENTAS = [
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "SSL1010-9", "n": "Sierra Sable 1010W · Black Series", "a": "USD 160,00", "p": "USD 160,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-SSL1010-9.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "TPL1100-9", "n": "Taladro Percutor 1100W C/Reductor 16Mm · Black Series", "a": "USD 140,00", "p": "USD 140,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-TPL1100-9.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LRL300-8", "n": "Lijadora Roto Orbital 300W", "a": "USD 62,00", "p": "USD 62,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LRL300-8.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LIL1900-9B", "n": "Llave De Impacto A Batería 1/2\" Sin Cargador Ni Batería · Black Series", "a": "USD 90,00", "p": "USD 90,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LIL1900-9B.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LIL260-9BK", "n": "Atornillador De Impacto A Batería 1/4\" C/2 Bat 2.0Ah + Cargador · Black Series", "a": "USD 180,00", "p": "USD 180,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LIL260-9BK.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "CEL15000-9B", "n": "Cepillo A Batería 82Mm Sin Cargador Ni Batería · Black Series", "a": "USD 139,00", "p": "USD 139,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-CEL15000-9B.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "MDL1050-9", "n": "Martillo Demoledor 1050W C/Maletín Y Puntas · Black Series", "a": "USD 210,00", "p": "USD 210,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-MDL1050-9.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "MML80-8B", "n": "Electrosierra A Batería 8\" Sin Cargador Ni Batería", "a": "USD 75,00", "p": "USD 75,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-MML80-8B.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "RML850-7", "n": "Rotomartillo 850W SDS Plus C/Maletín", "a": "USD 105,00", "p": "USD 105,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-RML850-7.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LRL11000-9B", "n": "Lijadora Roto Orbital A Batería Sin Cargador Ni Batería · Black Series", "a": "USD 75,00", "p": "USD 75,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LRL11000-9B.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LOL11000-9B", "n": "Lijadora Orbital A Batería Sin Cargador Ni Batería · Black Series", "a": "USD 88,00", "p": "USD 88,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LOL11000-9B.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "TIL80-9BK", "n": "Taladro Percutor A Batería 13Mm 60Nm C/2 Bat 2.0Ah + Cargador · Black Series", "a": "USD 210,00", "p": "USD 210,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-TIL80-9BK.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "11002-B", "n": "Afilador De Cadena Para Motosierra 220W", "a": "USD 52,00", "p": "USD 52,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-11002-B.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "CSL4500-9B", "n": "Sierra Circular A Batería 7 1/4\" Sin Cargador Ni Batería · Black Series", "a": "USD 120,00", "p": "USD 120,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-CSL4500-9B.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "AML115-8B", "n": "Amoladora 115Mm A Batería Sin Cargador Ni Batería", "a": "USD 70,00", "p": "USD 70,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-AML115-8B.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LIL800-9BK", "n": "Llave De Impacto 1/2\" 750Nm C/2 Bat 4.0Ah + Cargador · Black Series", "a": "USD 245,00", "p": "USD 245,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LIL800-9BK.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "PUL180-9B", "n": "Pulidora A Batería 7\" C/2 Bat 4.0Ah + Cargador · Black Series", "a": "USD 329,00", "p": "USD 329,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-PUL180-9B.jpg"},
   {"b": "Hyundai", "k": "HYUNDAI", "c": "HYBC430", "n": "Desmalezadora A Nafta 52Cc 1.9Hp Tanque 1.2L 2 Tiempos", "a": "USD 125,00", "p": "USD 110,00", "o": 12, "f": "flyers/bf/BF-HYUNDAI-HYBC430.jpg", "fn": "flyers/navidad/NAV-HYUNDAI-HYBC430.jpg", "x": 1}
 ];
 
