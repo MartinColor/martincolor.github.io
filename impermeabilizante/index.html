@@ -110,6 +110,8 @@ a{color:inherit}
 .res .detalle dt{color:var(--banda-suave)}
 .res .detalle dd{margin:0;font-weight:600}
 .nota-b{font-size:13px;color:var(--banda-suave)}
+.res .mano1{margin:0;font:700 clamp(22px,2.6vw,30px)/1.25 var(--f-texto);color:#fff}
+.res .mano2{margin:0;font-size:17px;font-weight:600;color:#fff;opacity:.85}
 
 /* Pasos */
 .pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none;counter-reset:p}
@@ -341,7 +343,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="eyebrow">Calculá tu techo</p>
       <h2>¿Cuántos baldes lleva?</h2>
       <span class="techo" aria-hidden="true"></span>
-      <p class="lead">Poné las medidas y elegí el producto. El cálculo usa el consumo de la ficha técnica de Comex e incluye el sellador y las dos manos.</p>
+      <p class="lead">Poné las medidas y elegí el producto. Te decimos cuántos litros y baldes lleva por mano.</p>
     </div>
     <div class="calc">
       <form id="fcalc" class="rv" novalidate>
@@ -352,22 +354,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
         <label for="m2">o metros cuadrados totales<input id="m2" type="number" inputmode="decimal" min="0" step="1" placeholder="Ej.: 48"></label>
         <label for="prod">Producto<select id="prod"></select></label>
-        <fieldset class="tipo" style="border:0;padding:0;margin:0">
-          <legend style="font-weight:600;font-size:15px;margin-bottom:8px">Estado del techo</legend>
-          <label for="t1"><input type="radio" name="tipo" id="t1" value="nuevo" checked>Sin impermeabilizar</label>
-          <label for="t2"><input type="radio" name="tipo" id="t2" value="mant">Mantenimiento</label>
-        </fieldset>
       </form>
       <div class="res rv" aria-live="polite">
-        <div class="num" id="rb">3<small>baldes de 19 L</small></div>
-        <p id="rt">Para 48 m² con TOP Total Lluvia Torrencial 15 años.</p>
+        <p class="mano1" id="rt"><b>1 mano:</b> 24 litros, 2 baldes de 19 L</p>
+        <div class="num" id="rb">2<small>baldes de 19 L por mano</small></div>
+        <p class="mano2" id="r2">Lo ideal son 2 manos: 48 litros, 3 baldes de 19 L</p>
         <dl class="detalle">
           <dt>Superficie</dt><dd id="r1">48 m²</dd>
-          <dt>Consumo</dt><dd id="r2">1,2 a 1,5 L por m²</dd>
-          <dt>Litros</dt><dd id="r3">58 a 72 L</dd>
+          <dt>Producto</dt><dd id="r4">TOP Total Lluvia Torrencial 15 años</dd>
+          <dt>Rendimiento</dt><dd>0,5 L por m² por mano</dd>
         </dl>
         <a class="btn btn-wa" id="rwa" href="https://wa.me/59891333337" target="_blank" rel="noopener" style="justify-self:start"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.2a7.8 7.8 0 0 1-4-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.8 7.8 0 1 1 12 19.7zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.4 6.4 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>Consultar con este cálculo</a>
-        <p class="nota-b">Es aproximado: depende de la rugosidad y del estado del techo. Si tiene fisuras, se tapan antes con TOP Tapagoteras. Te lo confirmamos en el local. Consultá descuentos contado en mostrador.</p>
+        <p class="nota-b">Cálculo aproximado por mano, según la experiencia del local. Depende de la rugosidad y del estado del techo. Lo ideal son 2 manos. Te lo confirmamos en el local.</p>
       </div>
     </div>
   </div>
@@ -543,30 +541,29 @@ document.getElementById('copiar').addEventListener('click',function(){
   function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('num'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
 });
 
-// Calculadora (consumo del sistema completo según ficha técnica Comex, L/m²)
-var P=[
- {n:'TOP Total Lluvia Torrencial 15 años',nu:[1.2,1.5],ma:[1.2,1.2]},
- {n:'TOP Total 10 años',nu:[1.2,1.5],ma:[1.2,1.2]},
- {n:'TOP 10 años Aislante Térmico',nu:[1.0,1.5],ma:[1.2,1.2]},
- {n:'TOP Reciclado de Llanta 5 años',nu:[1.0,1.5],ma:[1.0,1.0]},
- {n:'TOP 5 años Secado Rápido Plus NF',nu:[1.0,1.5],ma:[1.0,1.0]},
- {n:'TOP 3 años Secado Rápido',nu:[1.0,1.5],ma:[1.0,1.0]}
-];
+// Calculadora: decisión de Martín (dueño): todos los impermeabilizantes Comex rinden 0,5 L por m² POR MANO (experiencia del local, no la ficha).
+var RINDE=0.5, BALDE=19;
+var P=['TOP Total Lluvia Torrencial 15 años','TOP Total 10 años','TOP 10 años Aislante Térmico','Roof Mastic Aislante Térmico 7 años','TOP Reciclado de Llanta 5 años Secado Rápido','TOP 5 años Secado Rápido Plus NF','TOP 3 años Secado Rápido Fibratado','TOP 3 años Secado Rápido Plus'];
 var sp=document.getElementById('prod');
-P.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=p.n;sp.appendChild(o)});
+P.forEach(function(n,i){var o=document.createElement('option');o.value=i;o.textContent=n;sp.appendChild(o)});
 var fmt=function(x){return x.toLocaleString('es-UY',{maximumFractionDigits:1})};
+var bal=function(l){var b=Math.ceil(l/BALDE);return b+' '+(b===1?'balde':'baldes')+' de 19 L'};
 function calc(){
   var m2=parseFloat(document.getElementById('m2').value);
   if(!(m2>0)){var l=parseFloat(document.getElementById('largo').value)||0,an=parseFloat(document.getElementById('ancho').value)||0;m2=l*an}
-  var p=P[sp.value],mant=document.querySelector('input[name=tipo]:checked').value==='mant';
-  var c=mant?p.ma:p.nu, lmin=m2*c[0], lmax=m2*c[1];
-  var b=Math.max(1,Math.ceil(lmax/19)); if(!(m2>0))b=0;
-  document.getElementById('rb').innerHTML=b+'<small>'+(b===1?'balde':'baldes')+' de 19 L</small>';
-  document.getElementById('rt').textContent=m2>0?('Para '+fmt(m2)+' m² con '+p.n+(mant?' (mantenimiento).':'.')):'Poné las medidas del techo.';
+  var n=P[sp.value], l1=m2*RINDE, l2=l1*2, b1=Math.ceil(l1/BALDE);
+  if(!(m2>0)){
+    document.getElementById('rt').textContent='Poné las medidas del techo.';
+    document.getElementById('rb').innerHTML='0<small>baldes de 19 L por mano</small>';
+    document.getElementById('r2').textContent='';
+  } else {
+    document.getElementById('rt').innerHTML='<b>1 mano:</b> '+fmt(l1)+' litros, '+bal(l1);
+    document.getElementById('rb').innerHTML=b1+'<small>'+(b1===1?'balde':'baldes')+' de 19 L por mano</small>';
+    document.getElementById('r2').textContent='Lo ideal son 2 manos: '+fmt(l2)+' litros, '+bal(l2);
+  }
   document.getElementById('r1').textContent=fmt(m2)+' m²';
-  document.getElementById('r2').textContent=(c[0]===c[1]?fmt(c[0]):fmt(c[0])+' a '+fmt(c[1]))+' L por m²';
-  document.getElementById('r3').textContent=(lmin===lmax?Math.ceil(lmin):Math.ceil(lmin)+' a '+Math.ceil(lmax))+' L';
-  document.getElementById('rwa').href='https://wa.me/59891333337?text='+encodeURIComponent('Hola La Casa del Impermeabilizante Colonia, tengo un techo de '+fmt(m2)+' m² ('+(mant?'mantenimiento':'sin impermeabilizar')+') y me interesa '+p.n+'. La calculadora me dio '+b+' baldes de 19 L. ¿Me confirman?');
+  document.getElementById('r4').textContent=n;
+  document.getElementById('rwa').href='https://wa.me/59891333337?text='+encodeURIComponent('Hola La Casa del Impermeabilizante Colonia, tengo un techo de '+fmt(m2)+' m² y me interesa '+n+'. La calculadora me dio, por mano: '+fmt(l1)+' litros, '+bal(l1)+'. Para 2 manos: '+fmt(l2)+' litros, '+bal(l2)+'. ¿Me confirman?');
 }
 document.getElementById('fcalc').addEventListener('input',calc);
 document.getElementById('fcalc').addEventListener('submit',function(e){e.preventDefault()});
