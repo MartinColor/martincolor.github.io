@@ -360,7 +360,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p class="mano1" id="rt"><b>1 mano:</b> 24 litros, 2 baldes de 19 L</p>
         <div class="num" id="rb">2<small>baldes de 19 L por mano</small></div>
         <p class="mano2" id="r2">Lo ideal son 2 manos: 48 litros, 3 baldes de 19 L</p>
-        <p class="rinde">1 balde de 19 L rinde 38 m² por mano</p>
+        <p class="rinde" id="rrinde">1 balde de 19 L rinde 38 m² por mano</p>
         <dl class="detalle">
           <dt>Superficie</dt><dd id="r1">48 m²</dd>
           <dt>Producto</dt><dd id="r4">TOP Total Lluvia Torrencial 15 años</dd>
@@ -551,23 +551,26 @@ P.forEach(function(n,i){var o=document.createElement('option');o.value=i;o.textC
 var fmt=function(x){return x.toLocaleString('es-UY',{maximumFractionDigits:1})};
 // Regla de Martín: 1 balde de 19 L rinde 38 m² por mano, con tolerancia de 2 m² por balde (hasta 40 m² = 1 balde). 2 manos = el doble.
 var BPM=function(m2){return m2>0?Math.max(1,Math.ceil(m2/40)):0};
-var bal=function(b){return b+' '+(b===1?'balde':'baldes')+' de 19 L'};
+// Hasta 32 m²: latas de 4 L (1 lata cada 8 m² por mano). Más de 32 m²: baldes de 19 L (regla BPM). Decisión de Martín.
+var ENV=function(m2){return m2<=32?{u:Math.ceil(m2/8),s:'lata',p:'latas',t:'4 L',r:'1 lata de 4 L rinde 8 m² por mano'}:{u:BPM(m2),s:'balde',p:'baldes',t:'19 L',r:'1 balde de 19 L rinde 38 m² por mano'}};
+var envTxt=function(e,k){return k+' '+(k===1?e.s:e.p)+' de '+e.t};
 function calc(){
   var m2=parseFloat(document.getElementById('m2').value);
   if(!(m2>0)){var l=parseFloat(document.getElementById('largo').value)||0,an=parseFloat(document.getElementById('ancho').value)||0;m2=l*an}
-  var n=P[sp.value], l1=m2*RINDE, l2=l1*2, b1=BPM(m2), b2=b1*2;
+  var n=P[sp.value], l1=m2*RINDE, l2=l1*2, e=ENV(m2), b1=e.u, b2=b1*2;
   if(!(m2>0)){
     document.getElementById('rt').textContent='Poné las medidas del techo.';
     document.getElementById('rb').innerHTML='0<small>baldes de 19 L por mano</small>';
     document.getElementById('r2').textContent='';
   } else {
-    document.getElementById('rt').innerHTML='<b>1 mano:</b> '+fmt(l1)+' litros, '+bal(b1);
-    document.getElementById('rb').innerHTML=b1+'<small>'+(b1===1?'balde':'baldes')+' de 19 L por mano</small>';
-    document.getElementById('r2').textContent='Lo ideal son 2 manos: '+fmt(l2)+' litros, '+bal(b2);
+    document.getElementById('rt').innerHTML='<b>1 mano:</b> '+fmt(l1)+' litros, '+envTxt(e,b1);
+    document.getElementById('rb').innerHTML=b1+'<small>'+(b1===1?e.s:e.p)+' de '+e.t+' por mano</small>';
+    document.getElementById('r2').textContent='Lo ideal son 2 manos: '+fmt(l2)+' litros, '+envTxt(e,b2);
   }
+  document.getElementById('rrinde').textContent=e.r;
   document.getElementById('r1').textContent=fmt(m2)+' m²';
   document.getElementById('r4').textContent=n;
-  document.getElementById('rwa').href='https://wa.me/59891333337?text='+encodeURIComponent('Hola La Casa del Impermeabilizante Colonia, tengo un techo de '+fmt(m2)+' m² y me interesa '+n+'. La calculadora me dio, por mano: '+fmt(l1)+' litros, '+bal(b1)+'. Para 2 manos: '+fmt(l2)+' litros, '+bal(b2)+'. ¿Me confirman?');
+  document.getElementById('rwa').href='https://wa.me/59891333337?text='+encodeURIComponent('Hola La Casa del Impermeabilizante Colonia, tengo un techo de '+fmt(m2)+' m² y me interesa '+n+'. La calculadora me dio, por mano: '+fmt(l1)+' litros, '+envTxt(e,b1)+'. Para 2 manos: '+fmt(l2)+' litros, '+envTxt(e,b2)+'. ¿Me confirman?');
 }
 document.getElementById('fcalc').addEventListener('input',calc);
 document.getElementById('fcalc').addEventListener('submit',function(e){e.preventDefault()});
