@@ -549,23 +549,25 @@ var P=['TOP Total Lluvia Torrencial 15 años','TOP Total 10 años','TOP 10 años
 var sp=document.getElementById('prod');
 P.forEach(function(n,i){var o=document.createElement('option');o.value=i;o.textContent=n;sp.appendChild(o)});
 var fmt=function(x){return x.toLocaleString('es-UY',{maximumFractionDigits:1})};
-var bal=function(l){var b=Math.ceil(l/BALDE);return b+' '+(b===1?'balde':'baldes')+' de 19 L'};
+// Regla de Martín: 1 balde de 19 L rinde 38 m² por mano, con tolerancia de 2 m² por balde (hasta 40 m² = 1 balde). 2 manos = el doble.
+var BPM=function(m2){return m2>0?Math.max(1,Math.ceil(m2/40)):0};
+var bal=function(b){return b+' '+(b===1?'balde':'baldes')+' de 19 L'};
 function calc(){
   var m2=parseFloat(document.getElementById('m2').value);
   if(!(m2>0)){var l=parseFloat(document.getElementById('largo').value)||0,an=parseFloat(document.getElementById('ancho').value)||0;m2=l*an}
-  var n=P[sp.value], l1=m2*RINDE, l2=l1*2, b1=Math.ceil(l1/BALDE);
+  var n=P[sp.value], l1=m2*RINDE, l2=l1*2, b1=BPM(m2), b2=b1*2;
   if(!(m2>0)){
     document.getElementById('rt').textContent='Poné las medidas del techo.';
     document.getElementById('rb').innerHTML='0<small>baldes de 19 L por mano</small>';
     document.getElementById('r2').textContent='';
   } else {
-    document.getElementById('rt').innerHTML='<b>1 mano:</b> '+fmt(l1)+' litros, '+bal(l1);
+    document.getElementById('rt').innerHTML='<b>1 mano:</b> '+fmt(l1)+' litros, '+bal(b1);
     document.getElementById('rb').innerHTML=b1+'<small>'+(b1===1?'balde':'baldes')+' de 19 L por mano</small>';
-    document.getElementById('r2').textContent='Lo ideal son 2 manos: '+fmt(l2)+' litros, '+bal(l2);
+    document.getElementById('r2').textContent='Lo ideal son 2 manos: '+fmt(l2)+' litros, '+bal(b2);
   }
   document.getElementById('r1').textContent=fmt(m2)+' m²';
   document.getElementById('r4').textContent=n;
-  document.getElementById('rwa').href='https://wa.me/59891333337?text='+encodeURIComponent('Hola La Casa del Impermeabilizante Colonia, tengo un techo de '+fmt(m2)+' m² y me interesa '+n+'. La calculadora me dio, por mano: '+fmt(l1)+' litros, '+bal(l1)+'. Para 2 manos: '+fmt(l2)+' litros, '+bal(l2)+'. ¿Me confirman?');
+  document.getElementById('rwa').href='https://wa.me/59891333337?text='+encodeURIComponent('Hola La Casa del Impermeabilizante Colonia, tengo un techo de '+fmt(m2)+' m² y me interesa '+n+'. La calculadora me dio, por mano: '+fmt(l1)+' litros, '+bal(b1)+'. Para 2 manos: '+fmt(l2)+' litros, '+bal(b2)+'. ¿Me confirman?');
 }
 document.getElementById('fcalc').addEventListener('input',calc);
 document.getElementById('fcalc').addEventListener('submit',function(e){e.preventDefault()});
