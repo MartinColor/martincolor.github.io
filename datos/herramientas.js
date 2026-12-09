@@ -102,6 +102,18 @@ window.MC_HERRAMIENTAS = [
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "F16L-8", "n": "Fumigador Manual De Mochila 16 Litros", "a": "USD 21,00", "p": "USD 21,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-F16L-8.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "KATL-8", "n": "Kit Amoladora 720W + Taladro 650W", "a": "USD 110,00", "p": "USD 110,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-KATL-8.jpg"},
   {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LQCOM003", "n": "Combo Básico Profesional A Batería (Atl18-9B + Aml115-8B)", "a": "USD 179,00", "p": "USD 179,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LQCOM003.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "RML4000-9BK", "n": "Rotomartillo A Batería 2.5J C/2 Bat 4.0Ah + Cargador · Black Series", "a": "USD 295,00", "p": "USD 295,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-RML4000-9BK.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "SCL2900-9B", "n": "Sierra Caladora A Batería Sin Cargador Ni Batería · Black Series", "a": "USD 99,00", "p": "USD 99,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-SCL2900-9B.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "TIL45-8BK", "n": "Taladro Brushless A Batería 13Mm 45Nm C/2 Bat 2.0Ah + Cargador", "a": "USD 110,00", "p": "USD 110,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-TIL45-8BK.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "ACPL1500-9", "n": "Acanaladora De Pared 1500W · Black Series", "a": "USD 303,50", "p": "USD 303,50", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-ACPL1500-9.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "AML115-9BK", "n": "Amoladora 115Mm A Batería C/2 Bat 4.0Ah + Cargador · Black Series", "a": "USD 210,00", "p": "USD 210,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-AML115-9BK.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "AML2200-9", "n": "Amoladora 230Mm 9\" 2200W · Black Series", "a": "USD 180,00", "p": "USD 180,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-AML2200-9.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "PCL2000-9", "n": "Pistola De Calor 2000W", "a": "USD 90,00", "p": "USD 90,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-PCL2000-9.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "FRL3300-9B", "n": "Router A Batería 6 A 8Mm Sin Cargador Ni Batería · Black Series", "a": "USD 155,00", "p": "USD 155,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-FRL3300-9B.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LQI2000-9", "n": "Sierra Ingletadora Deslizante 12\" 2000W · Black Series", "a": "USD 340,00", "p": "USD 340,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LQI2000-9.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "SSL1010-9", "n": "Sierra Sable 1010W · Black Series", "a": "USD 160,00", "p": "USD 160,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-SSL1010-9.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "TPL1100-9", "n": "Taladro Percutor 1100W C/Reductor 16Mm · Black Series", "a": "USD 140,00", "p": "USD 140,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-TPL1100-9.jpg"},
+  {"b": "Lüsqtoff", "k": "LUSQTOFF", "c": "LRL300-8", "n": "Lijadora Roto Orbital 300W", "a": "USD 62,00", "p": "USD 62,00", "o": 0, "f": "flyers/lista/LISTA-LUSQTOFF-LRL300-8.jpg"},
   {"b": "Hyundai", "k": "HYUNDAI", "c": "HYBC430", "n": "Desmalezadora A Nafta 52Cc 1.9Hp Tanque 1.2L 2 Tiempos", "a": "USD 125,00", "p": "USD 110,00", "o": 12, "f": "flyers/bf/BF-HYUNDAI-HYBC430.jpg", "fn": "flyers/navidad/NAV-HYUNDAI-HYBC430.jpg", "x": 1}
 ];
 
