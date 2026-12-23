@@ -42,7 +42,8 @@
 .lema b{font-weight:400}
 .lema .marcas{margin:0}
 /* Entradas a cada rubro */
-.rubros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rubros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.rubros{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rubro{display:flex;flex-direction:column;align-items:flex-start;border-radius:24px;overflow:hidden;text-decoration:none;padding:0 22px 24px;border:1px solid var(--linea);background:var(--sup);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .rubro:hover{transform:translateY(-4px);border-color:var(--oro);box-shadow:0 20px 44px rgba(0,0,0,.45)}
 .rubro-f{display:grid;place-items:center;align-self:stretch;margin:0 -22px 18px;height:clamp(190px,20vw,240px);background:radial-gradient(circle at 50% 36%,#fffaf0,#e3d6bf);overflow:hidden}
@@ -156,17 +157,6 @@ a.card-img{text-decoration:none}
 .bn-v.herr .card-img:has(img[src*="/navidad/"]):nth-child(3){left:30%;bottom:0}
 @media (max-width:860px){.bn-v.herr .card-img:has(img[src*="/navidad/"]){width:36%}}
 
-/* Máscara para vapores orgánicos: franja de oferta arriba de todo de la portada */
-.masc{padding-block:clamp(28px,4vw,54px) 8px}
-.masc-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
-.masc-p{display:flex;align-items:center;gap:18px;margin-top:18px;flex-wrap:wrap}
-.masc-p b{font:400 clamp(40px,6vw,66px)/1 var(--f-titulo);color:var(--oro);text-shadow:0 0 28px rgba(255,196,0,.35)}
-.masc-p span{font-weight:700;font-size:15px;line-height:1.4}
-.masc-v{position:relative;justify-self:center;width:min(100%,330px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px var(--linea);background:#000}
-.masc-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.masc-snd{position:absolute;left:10px;bottom:10px;z-index:2;border:0;border-radius:999px;padding:10px 14px;font:700 13px/1 var(--f-texto);background:rgba(255,255,255,.92);color:#111;cursor:pointer}
-@media (max-width:760px){
-  .masc-g{grid-template-columns:1fr;gap:14px}
-  .masc-v{order:-1;width:min(86%,300px)}
-  .masc .hero-btns .btn{width:100%}
-}
+.rubro-f.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.rubro:hover .rubro-f.foto img{transform:scale(1.05)}
+@media (min-width:1101px){.rubros .rubro h3{font-size:clamp(18px,1.6vw,20px)}}
