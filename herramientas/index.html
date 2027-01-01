@@ -4,10 +4,10 @@
 <script>if(location.protocol==="http:"&&/(^|\.)martincolor\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Herramientas en oferta en Colonia · INGCO, Wadfow y Lüsqtoff · Martín Color</title>
-<meta name="description" content="Herramientas INGCO, Wadfow y Lüsqtoff en oferta en Martín Color, Colonia del Sacramento. Mirá los precios y pedí la tuya por WhatsApp. Envíos a todo el país.">
-<meta property="og:title" content="Herramientas en oferta · Martín Color">
-<meta property="og:description" content="INGCO, Wadfow y Lüsqtoff en oferta en Colonia del Sacramento. Mirá los precios y pedí la tuya por WhatsApp.">
+<title>Herramientas en Colonia · INGCO, Wadfow y Lüsqtoff · Martín Color</title>
+<meta name="description" content="Herramientas INGCO, Wadfow y Lüsqtoff en Martín Color, Colonia del Sacramento. Mirá los precios y pedí la tuya por WhatsApp. Envíos a todo el país.">
+<meta property="og:title" content="Herramientas · Martín Color">
+<meta property="og:description" content="INGCO, Wadfow y Lüsqtoff en Colonia del Sacramento. Mirá los precios y pedí la tuya por WhatsApp.">
 <meta property="og:image" content="https://martincolor.com/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#111111">
@@ -32,7 +32,7 @@
       <span><b>MARTÍN COLOR</b><small>Herramientas</small></span>
     </a>
     <nav id="nav" aria-label="Secciones">
-      <a href="#ofertas">Ofertas</a>
+      <a href="#ofertas">Herramientas</a>
       <a href="#comprar">Cómo comprar</a>
       <a href="#local">Dónde estamos</a>
       <a href="/renner/">Pinturas Renner</a>
@@ -50,20 +50,20 @@
     <div class="hero-g">
       <div>
         <p class="eyebrow" id="h-eyebrow">Herramientas · Colonia del Sacramento</p>
-        <h1 id="h-titulo">Herramientas en oferta.</h1>
+        <h1 id="h-titulo">Herramientas.</h1>
         <p class="lead" id="h-lead">Mirá el precio, elegí la tuya y pedila por WhatsApp. Te asesoramos antes de venderte.</p>
       </div>
     </div>
     <div id="destacadas" class="hero-dest" hidden>
       <div class="car-head rv">
-        <div><p class="eyebrow">Destacadas</p><h2>Los mayores descuentos</h2></div>
+        <div><p class="eyebrow">Destacadas</p><h2>Algunas de las que tenemos</h2></div>
         <div class="car-flechas"><button type="button" data-car="car-dest" data-dir="-1" aria-label="Anteriores">←</button><button type="button" data-car="car-dest" data-dir="1" aria-label="Siguientes">→</button></div>
       </div>
-      <div class="car-full"><div class="car" id="car-dest" aria-label="Herramientas con mayor descuento"></div></div>
+      <div class="car-full"><div class="car" id="car-dest" aria-label="Herramientas destacadas"></div></div>
     </div>
     <div class="hero-btns hero-btns-f">
           <a class="btn btn-wa" data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20quer%C3%ADa%20consultar%20por%20herramientas" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Consultá por WhatsApp</a>
-          <a class="btn btn-sec" href="#ofertas">Ver todas las ofertas ↓</a>
+          <a class="btn btn-sec" href="#ofertas">Ver todas las herramientas ↓</a>
         </div>
     <ul class="sellos">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg><b>6 cuotas sin recargo</b><span>Con OCA o Visa, en el local.</span></li>
@@ -82,9 +82,9 @@
   const marcas = [...new Set(L.map(f => f.b))], max = Math.max(...L.map(f => f.o));
   const marcasTxt = marcas.join(', ').replace(/, ([^,]*)$/, ' y $1');
   $('h-eyebrow').textContent = (O.nombre ? O.nombre + ' · ' : '') + 'Herramientas en Colonia';
-  $('h-titulo').innerHTML = `${L.filter(f => f.o).length} Herramientas en oferta: <b>hasta ${max}% OFF</b>`;
+  $('h-titulo').innerHTML = `${L.length} herramientas: <b>${marcasTxt}</b>`;
   $('h-lead').textContent = `${marcasTxt}: elegí la tuya y pedila por WhatsApp. Te asesoramos en el momento.`;
-  const frases = [`Hasta ${max}% OFF`, `${L.filter(f => f.o).length} herramientas en oferta`, '6 cuotas sin recargo con OCA o Visa', 'Envíos a todo el país', 'Te asesoramos antes de venderte'];
+  const frases = [`${L.length} herramientas`, marcasTxt, '6 cuotas sin recargo con OCA o Visa', 'Envíos a todo el país', 'Te asesoramos antes de venderte'];
   $('cinta').innerHTML = [0, 1, 2, 3].map(() => frases.map(t => `<span>${esc(t)}</span>`).join('')).join('');
 })();
 </script>
@@ -112,16 +112,16 @@
   <div class="wrap">
     <div class="sec-h rv">
       <p class="eyebrow" id="c-eyebrow">Catálogo</p>
-      <h2 id="c-titulo">Todas las herramientas en oferta.</h2>
+      <h2 id="c-titulo">Todas las herramientas.</h2>
     </div>
     <div class="buscar-w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14M20 20l-4-4"/></svg><input class="buscar" id="buscar" type="search" placeholder="Buscar: taladro, cortacésped…" aria-label="Buscar una herramienta" autocomplete="off" enterkeyhint="search"></div>
     <p class="chips-l">Qué necesitás</p>
     <div class="chips" id="chips-rubro" role="group" aria-label="Filtrar por tipo de herramienta"></div>
     <p class="chips-l">Marca</p>
     <div class="chips" id="chips-marca" role="group" aria-label="Filtrar por marca"></div>
-    <div class="fila-f"><p class="cuenta" id="cuenta" aria-live="polite"></p><button type="button" class="limpiar" id="limpiar" hidden>Quitar filtros ✕</button><label class="orden">Ordenar por <select id="orden"><option value="">Mayor descuento</option><option value="menor">Precio: menor a mayor</option><option value="mayor">Precio: mayor a menor</option></select></label></div>
+    <div class="fila-f"><p class="cuenta" id="cuenta" aria-live="polite"></p><button type="button" class="limpiar" id="limpiar" hidden>Quitar filtros ✕</button><label class="orden">Ordenar por <select id="orden"><option value="">Destacadas</option><option value="menor">Precio: menor a mayor</option><option value="mayor">Precio: mayor a menor</option></select></label></div>
     <div class="grid" id="grid"></div>
-    <div class="vacio" id="vacio" hidden>No encontramos esa herramienta en las ofertas. <a data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20busco%20una%20herramienta%20que%20no%20veo%20en%20la%20web" target="_blank" rel="noopener">Preguntanos por WhatsApp</a>: en el local hay muchas más.</div>
+    <div class="vacio" id="vacio" hidden>No encontramos esa herramienta. <a data-wa="general" href="https://wa.me/59891333337?text=Hola%20Mart%C3%ADn%20Color%2C%20busco%20una%20herramienta%20que%20no%20veo%20en%20la%20web" target="_blank" rel="noopener">Preguntanos por WhatsApp</a>: en el local hay muchas más.</div>
     <div class="mas"><button type="button" class="btn btn-sec" id="ver-mas">Ver más herramientas</button></div>
     <p class="nota" id="nota"></p>
   </div>
@@ -150,7 +150,7 @@
 <section id="mas">
   <div class="wrap">
     <div class="sec-h rv">
-      <p class="eyebrow">Más ofertas</p>
+      <p class="eyebrow">Más herramientas</p>
       <h2>También en Martín Color.</h2>
     </div>
     <div class="mas-of rv">
@@ -203,7 +203,7 @@
         <div><h2 id="f-otras-t">Otras herramientas</h2></div>
         <div class="car-flechas"><button type="button" data-car="car-otras" data-dir="-1" aria-label="Anteriores">←</button><button type="button" data-car="car-otras" data-dir="1" aria-label="Siguientes">→</button></div>
       </div>
-      <div class="car" id="car-otras" aria-label="Otras herramientas en oferta"></div>
+      <div class="car" id="car-otras" aria-label="Otras herramientas"></div>
     </div>
   </div>
 </dialog>
@@ -231,7 +231,7 @@
 
   // Mensaje de WhatsApp: el mismo texto que usa la portada.
   const WA = 'https://wa.me/59891333337?text=';
-  const nombreOferta = OFERTA.nombre ? 'la oferta ' + OFERTA.nombre : 'la oferta';
+  const nombreOferta = OFERTA.nombre ? 'la oferta ' + OFERTA.nombre : 'esta herramienta';
   const wa = f => WA + encodeURIComponent(`Hola Martín Color, quiero ${nombreOferta}: ${f.b} ${f.n} (código ${f.c}) a ${f.p}${f.o ? ` (${f.o}% OFF)` : ''}`);
   const valor = f => parseFloat(String(f.p).replace(/[^\d,]/g, '').replace(',', '.')) || undefined;
 
